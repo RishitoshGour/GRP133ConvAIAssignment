@@ -1,0 +1,59 @@
+%%{init: {"flowchart": {"nodeSpacing": 14, "rankSpacing": 38, "curve": "basis", "padding": 5}}}%%
+flowchart LR
+    CLI["User interface<br/>__main__.py main(), _chat()<br/>app/bootstrap.py build_app()"]
+
+    subgraph TURN["One turn"]
+        MGR["Conversation manager<br/>core/manager.py<br/>ConversationManager<br/>.handle_turn()"]
+        RT["Intent router<br/>core/router.py<br/>IntentRouter.route()"]
+        WF["Fixed workflows, refusals<br/>core/workflows.py<br/>no model call"]
+    end
+
+    subgraph AGENT["Agent (settings agent.kind)"]
+        AGT["agent/react.py<br/>ReActAgent.run()<br/>agent/baseline.py<br/>BaselineAgent.run()"]
+        DEC["Step protocol<br/>agent/decision.py parse<br/>agent/adapter.py<br/>error adaptation"]
+        VAL["Checks and recovery<br/>checks/validators.py<br/>StepValidator.validate()<br/>react.py _recover()"]
+        PB["Context budget (challenge)<br/>core/budget.py<br/>ContextBudgetManager<br/>.build()"]
+        LLM["LLM, hosted or local<br/>llm/hosted.py<br/>OpenAICompatClient<br/>.complete()<br/>llm/tokens.py counters"]
+    end
+
+    SHORT["Short-term memory<br/>core/shortterm.py<br/>S1Window, S2Summary,<br/>S3Slots"]
+    ST[("Conversation state<br/>core/state.py<br/>ConversationState<br/>core/state_store.py<br/>SqliteStateStore")]
+    MEM[("Memory store<br/>memory/sqlite_store.py<br/>SqliteMemoryStore<br/>memory/ranking.py<br/>memory/forget.py")]
+
+    GATE["Confirmation, no duplicates<br/>tools/confirm.py<br/>ConfirmationGate<br/>tools/idempotency.py"]
+    REG["Tools<br/>tools/grooming.py<br/>SqliteToolRegistry<br/>.call()"]
+    DB[("Database<br/>SQLite grooming.db<br/>db/schema.sql<br/>db/repo.py, db/seed.py")]
+
+    GUARD["Claim guard<br/>checks/verifier.py<br/>ClaimGuard.verify()"]
+    LOG["Audit log<br/>observability/jsonl.py<br/>JsonlLogger.event()<br/>redact.py, manifest.py"]
+    EVAL["Evaluation<br/>eval/runner.py run_case()<br/>eval/report.py, eval/trims.py<br/>experiments.py"]
+
+    CLI --> MGR
+    MGR --> RT
+    RT --> WF
+    RT -->|"tool, agent"| AGT
+    ST <-->|"load, save"| MGR
+    MEM <-->|"retrieve, propose,<br/>forget"| MGR
+    SHORT -->|"recent turns"| MGR
+    AGT --> DEC
+    AGT --> VAL
+    AGT --> PB
+    PB --> LLM
+    AGT -->|"call()"| REG
+    WF -->|"read tools"| REG
+    MGR -->|"confirmed writes"| GATE
+    GATE --> REG
+    REG --> DB
+    MGR -.-> GUARD
+    MGR -.-> LOG
+    AGT -.-> LOG
+    EVAL -.->|"scripted and live runs"| MGR
+
+    classDef ui fill:#e3f2fd,stroke:#1565c0,color:#000
+    classDef core fill:#e8f5e9,stroke:#2e7d32,color:#000
+    classDef store fill:#fff8e1,stroke:#f9a825,color:#000
+    classDef side fill:#f3e5f5,stroke:#6a1b9a,color:#000
+    class CLI ui
+    class MGR,RT,WF,AGT,DEC,VAL,PB,SHORT,LLM core
+    class ST,MEM,DB store
+    class GATE,REG,GUARD,LOG,EVAL side

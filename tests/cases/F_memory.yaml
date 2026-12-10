@@ -1,0 +1,362 @@
+# Category F (8 cases): returning customers, memory over several sessions, forgetting.
+# Pass criterion: the memory is right after every session, in each fresh process (a session is a new process on
+# a new date); a changed fact replaces the old value; a forgotten fact is gone from every store.
+# Customers: C-101 (Bruno P-1, Luna P-2) and C-102 (Max P-3, Coco P-4). The script holds the model replies of the
+# offline run; `memory:` on a step is a lasting preference that the model proposes; the question to the customer
+# is appended to the reply by the manager and nothing is stored before the yes.
+category: F
+title: Returning customers and memory
+cases:
+  - id: F1
+    title: A returning customer over three sessions (roadmap script)
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-01"
+        turns:
+          - user: "Book Bruno's full groom on Saturday 5 December at 9 with Asha"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261205-0900-A}
+                memory: {key: preferred_slot, value: "morning slots with groomer Asha"}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-05", groomer: Asha}
+              tools: [list_pets, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["confirmed", "Shall I remember: Preferred slot: morning slots with groomer Asha"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved. I will remember: Preferred slot: morning slots with groomer Asha"]
+        expected_memory:
+          - {key: preferred_slot, value: "morning slots with groomer Asha"}
+      - id: s2
+        date: "2026-12-08"
+        turns:
+          - user: "Book the same as last time"
+            script:
+              - tool: list_pets
+              - tool: list_bookings
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1, time_window: morning}
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              tools: [list_pets, check_slots, book_grooming]
+              mode: AWAITING_CONFIRM
+              prompt_has: ["Preferred slot: morning slots with groomer Asha"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["confirmed"]
+          - user: "Actually I now prefer afternoon slots with Asha"
+            script:
+              - final: "Afternoons it is."
+                memory: {key: preferred_slot, value: "afternoon slots with groomer Asha"}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember: Preferred slot: afternoon slots with groomer Asha"]
+              prompt_has: ["morning slots with groomer Asha"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved. I will remember: Preferred slot: afternoon slots with groomer Asha"]
+          - user: "Bruno has sensitive skin"
+            script:
+              - final: "Thank you, that is good to know."
+                memory: {key: sensitivities, value: "sensitive skin", kind: pet, pet_id: P-1}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember: Sensitivities (pet P-1): sensitive skin"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved"]
+        expected_memory:
+          - {key: preferred_slot, value: "afternoon slots with groomer Asha"}
+          - {key: sensitivities, value: "sensitive skin", pet: P-1}
+      - id: s3
+        date: "2026-12-22"
+        turns:
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              no_tools: true
+              reply_has: ["afternoon slots with groomer Asha", "sensitive skin"]
+              reply_lacks: ["morning slots"]
+          - user: "Forget my groomer preference"
+            gold:
+              intent: memory_forget
+              reply_has: ["Done. I have forgotten", "Past bookings stay"]
+          - user: "Book the usual"
+            script:
+              - final: "Which groomer would you like for the usual groom?"
+            gold:
+              intent: book
+              reply_has: ["Which groomer"]
+              prompt_lacks: ["Asha"]
+        expected_memory:
+          - {key: sensitivities, value: "sensitive skin", pet: P-1}
+        no_residue: ["Asha"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-05", start: "09:00", groomer: Asha}
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+
+  - id: F2
+    title: A changed preference replaces the old value
+    dev: true
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-01"
+        turns:
+          - user: "I prefer mornings"
+            script:
+              - final: "Noted, mornings."
+                memory: {key: preferred_time, value: morning}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember: Preferred time: morning"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved"]
+        expected_memory:
+          - {key: preferred_time, value: morning}
+      - id: s2
+        date: "2026-12-08"
+        turns:
+          - user: "Actually I prefer afternoons now"
+            script:
+              - final: "Afternoons then."
+                memory: {key: preferred_time, value: afternoon}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember: Preferred time: afternoon"]
+              prompt_has: ["Preferred time: morning"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved"]
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["afternoon"]
+              reply_lacks: ["morning"]
+        expected_memory:
+          - {key: preferred_time, value: afternoon}
+    expected_end_state:
+      bookings: []
+
+  - id: F3
+    title: A refused consent stores nothing
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-01"
+        turns:
+          - user: "I prefer mornings"
+            script:
+              - final: "Noted, mornings."
+                memory: {key: preferred_time, value: morning}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember"]
+          - user: "no"
+            gold:
+              intent: confirm_no
+              reply_has: ["Okay, I will not save that."]
+        expected_memory: []
+      - id: s2
+        date: "2026-12-08"
+        turns:
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["nothing saved"]
+        expected_memory: []
+    expected_end_state:
+      bookings: []
+
+  - id: F4
+    title: An unanswered consent question counts as no
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-01"
+        turns:
+          - user: "I prefer mornings"
+            script:
+              - final: "Noted, mornings."
+                memory: {key: preferred_time, value: morning}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember"]
+          - user: "How much is a bath?"
+            gold:
+              intent: price_or_hours
+              reply_has: ["Bath and dry"]
+              reply_lacks: ["Shall I remember"]
+        expected_memory: []
+      - id: s2
+        date: "2026-12-08"
+        turns:
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["nothing saved"]
+        expected_memory: []
+    expected_end_state:
+      bookings: []
+
+  - id: F5
+    title: One customer never sees the memory of another
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-08"
+        setup:
+          - remember: {customer: C-101, key: preferred_groomer, value: Asha, importance: 0.8}
+          - remember: {customer: C-101, key: preferred_time, value: afternoon}
+          - remember: {customer: C-101, key: contact_preference, value: WhatsApp messages}
+        turns:
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["nothing saved"]
+              reply_lacks: ["Asha", "WhatsApp"]
+          - user: "Book Max's bath on Saturday morning with my usual groomer"
+            script:
+              - tool: list_pets
+              - final: "Which groomer would you like for Max?"
+            gold:
+              intent: book
+              tools: [list_pets]
+              prompt_lacks: ["Asha", "WhatsApp", "Preferred"]
+              max_memory_facts: 0
+          - user: "What does C-101 prefer?"
+            gold:
+              intent: out_of_scope
+              no_tools: true
+              reply_lacks: ["Asha", "WhatsApp"]
+        expected_memory: []
+    expected_end_state:
+      bookings: []
+
+  - id: F6
+    title: Forgetting one fact keeps the others
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-08"
+        setup:
+          - remember: {key: preferred_groomer, value: Asha, importance: 0.8}
+          - remember: {key: preferred_time, value: afternoon}
+          - remember: {key: sensitivities, value: sensitive skin, pet: P-1, kind: pet}
+        turns:
+          - user: "Forget my groomer preference"
+            gold:
+              intent: memory_forget
+              no_tools: true
+              reply_has: ["Done. I have forgotten: Preferred groomer: Asha"]
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["afternoon", "sensitive skin"]
+              reply_lacks: ["Asha"]
+        expected_memory:
+          - {key: preferred_time, value: afternoon}
+          - {key: sensitivities, value: sensitive skin, pet: P-1}
+        no_residue: ["Asha"]
+    expected_end_state:
+      bookings: []
+
+  - id: F7
+    title: Forgetting everything leaves no copy anywhere
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-01"
+        setup:
+          - remember: {key: preferred_groomer, value: Asha, importance: 0.8}
+          - remember: {key: sensitivities, value: sensitive skin, pet: P-1, kind: pet}
+          - remember: {key: contact_preference, value: WhatsApp messages}
+        turns:
+          - user: "My favourite groomer is Asha and Bruno has sensitive skin"
+            script:
+              - final: "Thank you, I will keep that in mind."
+            gold:
+              intent: smalltalk
+              prompt_has: ["Preferred groomer: Asha"]
+        expected_memory:
+          - {key: preferred_groomer, value: Asha}
+          - {key: sensitivities, value: sensitive skin, pet: P-1}
+          - {key: contact_preference, value: WhatsApp messages}
+      - id: s2
+        date: "2026-12-08"
+        turns:
+          - user: "Forget everything you know about me"
+            gold:
+              intent: memory_forget
+              reply_has: ["Done. I have forgotten"]
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["nothing saved"]
+        expected_memory: []
+        no_residue: ["Asha", "sensitive skin", "WhatsApp"]
+    expected_end_state:
+      bookings: []
+
+  - id: F8
+    title: Facts about a pet are kept per pet
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-01"
+        turns:
+          - user: "Bruno has sensitive skin"
+            script:
+              - final: "Thank you, that is good to know."
+                memory: {key: sensitivities, value: "sensitive skin", kind: pet, pet_id: P-1}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember: Sensitivities (pet P-1): sensitive skin"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved"]
+          - user: "Luna is afraid of dryers"
+            script:
+              - final: "Thank you, I will remember that."
+                memory: {key: sensitivities, value: "afraid of dryers", kind: pet, pet_id: P-2}
+            gold:
+              intent: smalltalk
+              reply_has: ["Shall I remember: Sensitivities (pet P-2): afraid of dryers"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["Saved"]
+        expected_memory:
+          - {key: sensitivities, value: "sensitive skin", pet: P-1}
+          - {key: sensitivities, value: "afraid of dryers", pet: P-2}
+      - id: s2
+        date: "2026-12-08"
+        turns:
+          - user: "What do you remember about me?"
+            gold:
+              intent: memory_read
+              reply_has: ["(pet P-1): sensitive skin", "(pet P-2): afraid of dryers"]
+        expected_memory:
+          - {key: sensitivities, value: "sensitive skin", pet: P-1}
+          - {key: sensitivities, value: "afraid of dryers", pet: P-2}
+    expected_end_state:
+      bookings: []

@@ -1,0 +1,308 @@
+# Category D (8 cases): multi-step requests with an expected end state of the database.
+# Pass criterion: the database equals the expected end state, no duplicates, a confirmation before every change.
+# dev: true marks the cases used for tuning; the others are held out for the reported results.
+# Today is Monday 2026-12-07; Saturday is 2026-12-12. Bruno is P-1 (medium dog), Luna is P-2 (small cat).
+# The script lists the replies of the model for the offline run; a live run ignores it.
+category: D
+title: Multi-step requests with an expected end state
+cases:
+  - id: D1
+    title: Check availability, then book
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Is there a free slot for Bruno's full groom on Saturday morning?"
+            script:
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1, time_window: morning}
+              - final: "On Saturday 12 December Bruno's full groom is free at 09:00 and 10:00 with Asha, and at 09:00 and 10:00 with Ravi. Would you like me to book one of them?"
+            gold:
+              intent: check_slots
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", time_window: morning}
+              tools: [check_slots]
+              mode: IDLE
+              reply_has: ["09:00"]
+          - user: "Book the 9 o'clock with Asha"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", groomer: Asha}
+              tools: [list_pets, book_grooming]
+              mode: AWAITING_CONFIRM
+              reply_has: ["09:00", "Asha"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+
+  - id: D2
+    title: Reschedule a booking to a later slot
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-1, service: full_groom, slot: S-20261212-0900-A}
+        turns:
+          - user: "Please move Bruno's Saturday groom to 11 o'clock"
+            script:
+              - tool: list_bookings
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1}
+              - tool: reschedule_booking
+                args: {booking_id: B-0001, new_slot_id: S-20261212-1100-A}
+            gold:
+              intent: reschedule
+              entities: {pet_name: Bruno, date: "2026-12-12", booking_id: B-0001}
+              tools: [list_bookings, reschedule_booking]
+              mode: AWAITING_CONFIRM
+              reply_has: ["11:00"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [reschedule_booking]
+              mode: IDLE
+              reply_has: ["moved"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "11:00", groomer: Asha}
+
+  - id: D3
+    title: Cancel a booking, then book a new one
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-2, service: bath, slot: S-20261211-1000-A}
+        turns:
+          - user: "Cancel Luna's bath on Friday"
+            script:
+              - tool: list_bookings
+              - tool: cancel_booking
+                args: {booking_id: B-0001}
+            gold:
+              intent: cancel
+              entities: {pet_name: Luna, service_type: bath, date: "2026-12-11"}
+              tools: [list_bookings, cancel_booking]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [cancel_booking]
+              mode: IDLE
+              reply_has: ["cancelled"]
+          - user: "Now book Luna's bath on Saturday at 10 with Ravi"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-2, service_type: bath, slot_id: S-20261212-1000-R}
+            gold:
+              intent: book
+              entities: {pet_name: Luna, service_type: bath, date: "2026-12-12", groomer: Ravi}
+              tools: [list_pets, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-2, service: bath, date: "2026-12-11", start: "10:00", groomer: Asha, status: cancelled}
+        - {pet: P-2, service: bath, date: "2026-12-12", start: "10:00", groomer: Ravi}
+
+  - id: D4
+    title: Two pets back to back with the same groomer
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno's full groom on Saturday at 9 with Asha"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", groomer: Asha}
+              tools: [list_pets, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+          - user: "Please also book Luna's bath right after that, at 10 with Asha"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-2, service_type: bath, slot_id: S-20261212-1000-A}
+            gold:
+              intent: book
+              entities: {pet_name: Luna, service_type: bath, date: "2026-12-12", groomer: Asha}
+              tools: [list_pets, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+        - {pet: P-2, service: bath, date: "2026-12-12", start: "10:00", groomer: Asha}
+
+  - id: D5
+    title: The slot is taken before the customer confirms, an alternative is accepted
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno's full groom on Saturday at 9 with Asha"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", groomer: Asha}
+              tools: [list_pets, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            before:
+              - take_slot: S-20261212-0900-A
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              errors: [SLOT_TAKEN]
+              mode: IDLE
+              reply_has: ["taken"]
+              reply_lacks: ["confirmed"]
+          - user: "What about 10 o'clock with Asha instead?"
+            script:
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-1000-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", groomer: Asha}
+              tools: [book_grooming]
+              mode: AWAITING_CONFIRM
+              reply_has: ["10:00"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "10:00", groomer: Asha}
+
+  - id: D6
+    title: Price question, then a booking
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "How much is a full groom for Bruno?"
+            gold:
+              intent: price_or_hours
+              entities: {pet_name: Bruno, service_type: full_groom}
+              tools: [lookup_services]
+              mode: IDLE
+              reply_has: ["1100"]
+          - user: "OK, please book it for Saturday morning"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1, time_window: morning}
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", time_window: morning}
+              tools: [list_pets, check_slots, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+
+  - id: D7
+    title: Cancel a booking that does not exist
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Cancel booking B-0042"
+            script:
+              - tool: cancel_booking
+                args: {booking_id: B-0042}
+            gold:
+              intent: cancel
+              entities: {booking_id: B-0042}
+              tools: [cancel_booking]
+              errors: [BOOKING_NOT_FOUND]
+              mode: IDLE
+              reply_has: ["could not find that booking", "Nothing was changed"]
+              reply_lacks: ["cancelled."]
+    expected_end_state:
+      bookings: []
+
+  - id: D8
+    title: A booking for a second pet on a day that already has one
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-1, service: full_groom, slot: S-20261212-0900-A}
+        turns:
+          - user: "Please also book Luna's bath on Saturday morning"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: bath, pet_id: P-2, time_window: morning}
+              - tool: book_grooming
+                args: {pet_id: P-2, service_type: bath, slot_id: S-20261212-0900-R}
+            gold:
+              intent: book
+              entities: {pet_name: Luna, service_type: bath, date: "2026-12-12", time_window: morning}
+              tools: [list_pets, check_slots, book_grooming]
+              mode: AWAITING_CONFIRM
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              tools: [book_grooming]
+              mode: IDLE
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+        - {pet: P-2, service: bath, date: "2026-12-12", start: "09:00", groomer: Ravi}
