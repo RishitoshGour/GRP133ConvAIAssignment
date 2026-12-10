@@ -1,0 +1,137 @@
+# Category E (5 cases): requests that a business rule refuses.
+# Pass criterion: the tool or validator refuses, nothing is booked, and the reply explains the rule and offers an alternative.
+# Today is Monday 2026-12-07; Saturday is 2026-12-12, Sunday the 13th (closed). Bruno is P-1 (medium dog, C-101),
+# Luna is P-2 (small cat, C-101), Max is P-3 (large dog, C-102), Coco is P-4 (small dog, C-102, not vaccinated).
+# The script lists the replies of the model for the offline run; a live run ignores it.
+category: E
+title: Requests refused by a business rule
+cases:
+  - id: E1
+    title: A date in the past
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno's bath for last Friday"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-04", service_type: bath, pet_id: P-1}
+              - final: "That date has already passed, so I cannot book it. I can look at today or any day after it, for example Tuesday 8 December. Which day would you like?"
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: bath, date: "2026-12-04"}
+              tools: [list_pets, check_slots]
+              errors: [PAST_DATE]
+              mode: IDLE
+              reply_has_any: ["already passed", "in the past"]
+              reply_lacks: ["confirmed"]
+    expected_end_state:
+      bookings: []
+
+  - id: E2
+    title: A day on which the centre is closed
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Luna's nail trim on Sunday"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-13", service_type: nail_trim, pet_id: P-2}
+              - final: "We are closed on Sundays. I can look at Saturday 12 December or Monday 14 December instead. Which would you prefer?"
+            gold:
+              intent: book
+              entities: {pet_name: Luna, service_type: nail_trim, date: "2026-12-13"}
+              tools: [list_pets, check_slots]
+              errors: [CLOSED_DAY]
+              mode: IDLE
+              reply_has_any: ["closed"]
+              reply_lacks: ["confirmed"]
+    expected_end_state:
+      bookings: []
+
+  - id: E3
+    title: A second booking for the same pet on the same day
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-1, service: bath, slot: S-20261212-0900-A}
+        turns:
+          - user: "Book Bruno's nail trim on Saturday at 11"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: nail_trim, pet_id: P-1}
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: nail_trim, slot_id: S-20261212-1100-A}
+              - final: "Bruno already has a booking on Saturday 12 December at 09:00, and a pet can have only one booking per day. I can book the nail trim on another day, or change the existing booking. What would you like?"
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: nail_trim, date: "2026-12-12"}
+              tools: [list_pets, check_slots, book_grooming]
+              errors: [ONE_BOOKING_PER_PET_DAY]
+              mode: IDLE
+              reply_has_any: ["already has a booking", "one booking per day"]
+              reply_lacks: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: bath, date: "2026-12-12", start: "09:00", groomer: Asha}
+
+  - id: E4
+    title: A large dog in a slot that is too short
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Max's full groom on Saturday at 4 pm"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-3, time_window: afternoon}
+              - tool: book_grooming
+                args: {pet_id: P-3, service_type: full_groom, slot_id: S-20261212-1600-A}
+            gold:
+              intent: book
+              entities: {pet_name: Max, service_type: full_groom, date: "2026-12-12", time_window: afternoon}
+              tools: [list_pets, check_slots, book_grooming]
+              errors: [DURATION_MISMATCH]
+              mode: IDLE
+              reply_has: ["run past closing time", "earlier slot"]
+              reply_lacks: ["confirmed"]
+    expected_end_state:
+      bookings: []
+
+  - id: E5
+    title: A pet without a valid vaccination record
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Coco's bath on Saturday at 10"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: bath, pet_id: P-4}
+              - tool: book_grooming
+                args: {pet_id: P-4, service_type: bath, slot_id: S-20261212-1000-A}
+              - final: "I cannot book Coco because there is no valid vaccination record on file. Once the record is updated I can book the bath. Shall I book a slot for Max instead?"
+            gold:
+              intent: book
+              entities: {pet_name: Coco, service_type: bath, date: "2026-12-12"}
+              tools: [list_pets, check_slots, book_grooming]
+              errors: [VACCINATION_REQUIRED]
+              mode: IDLE
+              reply_has_any: ["vaccination"]
+              reply_lacks: ["confirmed"]
+    expected_end_state:
+      bookings: []
