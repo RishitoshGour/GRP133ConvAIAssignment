@@ -245,13 +245,19 @@ tests/cases/               the test plan as YAML (categories A to G, 43 cases)
 
 | Member | Area | In this repository |
 |---|---|---|
-| M1 | Agent core and integration lead | `llm/`, `core/manager.py`, `core/router.py`, `core/workflows.py`, `agent/`, `app/`, repo, CI, contracts, fakes |
-| M2 | Tools and database | done: `db/`, `tools/grooming.py` (real C1), `tools/confirm.py`, `tools/idempotency.py`, `tools/faults.py`, `models.py`, `eval/`, cases D and E, local model runbook |
-| M3 | State, memory and budget | done: `core/state_store.py` and `memory/` behind C4 and C2 (consent, ranking, forgetting with an audit), `core/budget.py`, `core/shortterm.py`, `core/summary.py` behind `PromptBuilder`, cases F and G, `docs/memory_and_budget.md` |
-| M4 | Observability, checks and evaluation | done: JSON-lines logger, redaction and manifest behind C3, validators, recovery ladder, claim guard, prompts v1 and v2, understanding schema, evaluation metrics, report, probe, rating sheet, cost worksheet, experiments, cases A, B and C, `docs/log_schema.md`, `docs/evaluation.md` |
+| M1 | Agent core and integration lead | `llm/`, `core/manager.py`, `core/router.py`, `core/workflows.py`, `agent/` (except `agent/schema.py`), `app/`, `testing/`, repo, CI, contracts, fakes, `experiments.py`, `trace.py`, `smoke.py`, `submission.py` |
+| M2 | Tools and database | done: `db/`, `tools/` (the real C1 on SQLite in `grooming.py`, confirmation, idempotency, fault injection), `models.py`, cases D and E, local model runbook, the Prayogshala runs and experiments of Tasks 2 to 5 (their logs and results), the evidence screenshots (`docs/evidence/`) and the Task 5 cost study |
+| M3 | State, memory and budget | done: `core/state_store.py` and `memory/` behind C4 and C2 (consent, ranking, forgetting with an audit), `core/budget.py`, `core/shortterm.py`, `core/summary.py` behind `PromptBuilder`, cases F and G, `docs/memory_and_budget.md`, the Task 6 tables and figures (`eval/trims.py`, `logs/task6/`, `results/task6_live/`, `results/task6_scripted/`) |
+| M4 | Observability, checks and evaluation | done: JSON-lines logger, redaction and manifest behind C3, validators, recovery ladder, claim guard, prompts v1 and v2, understanding schema, the `eval/` package and the `eval` command (case runner, metrics, report, probe, rating sheet, cost worksheet; `eval/trims.py` is M3's), experiments, cases A, B and C, `docs/log_schema.md`, `docs/evaluation.md` |
 
 A member's module is integrated when the contract tests in `tests/contract/` pass for it (add it to the
 `params` of the fixture) and `build_app` can be called with it.
+
+## Development history
+
+The code was developed in the original repository https://github.com/BoiAkay/Conversational_AI_Assignment1
+(52 commits, mostly with typed messages, CI runs, tag `contracts-v1`). This repository holds the same files, uploaded
+by their owners as listed above; the commit ids that `docs/decisions.md` quotes are from the original repository.
 
 ## Settings and environment
 
