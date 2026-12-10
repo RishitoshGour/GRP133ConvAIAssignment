@@ -1,0 +1,72 @@
+{
+  "note": "Few-shot examples for the system prompt (prompt.fewshot = how many, taken in this order). Dates are not those of the test cases on purpose. Each example is the first reply of a request.",
+  "examples": [
+    {
+      "id": "missing_details",
+      "today": "Monday 2026-11-23",
+      "customer": "Book a groom for tomorrow",
+      "reply": {
+        "thought": "pet, service and time window are missing",
+        "intent": "book",
+        "slots": {"date": "2026-11-24"},
+        "missing": ["pet_name", "service_type", "time_window"],
+        "final": "Happy to help for Tuesday 2026-11-24. Which pet is it for, and which service would you like: bath, full groom, nail trim or de-shedding?"
+      }
+    },
+    {
+      "id": "read_tool",
+      "today": "Monday 2026-11-23",
+      "customer": "Is there a free slot for Rex's bath on Saturday morning?",
+      "reply": {
+        "thought": "I have everything for a slot search",
+        "intent": "check_slots",
+        "slots": {"pet_name": "Rex", "service_type": "bath", "date": "2026-11-28", "time_window": "morning"},
+        "action": {"tool": "check_slots", "args": {"date": "2026-11-28", "service_type": "bath", "time_window": "morning"}}
+      }
+    },
+    {
+      "id": "several_asks",
+      "today": "Monday 2026-11-23",
+      "customer": "Cancel my Friday booking and book Saturday at 11 for Rex, and what does a full groom cost?",
+      "reply": {
+        "thought": "three asks: look up the bookings first, then one change at a time",
+        "intent": "cancel",
+        "slots": {"pet_name": "Rex", "service_type": "full_groom", "date": "2026-11-28"},
+        "action": {"tool": "list_bookings", "args": {"status": "upcoming"}}
+      }
+    },
+    {
+      "id": "unknown_service_word",
+      "today": "Monday 2026-11-23",
+      "customer": "Please trim Misty's nails on 2026-11-27 afternoon",
+      "reply": {
+        "thought": "nail trim in the afternoon on a given date, the pet is named",
+        "intent": "book",
+        "slots": {"pet_name": "Misty", "service_type": "nail_trim", "date": "2026-11-27", "time_window": "afternoon"},
+        "action": {"tool": "list_pets", "args": {}}
+      }
+    },
+    {
+      "id": "relative_date",
+      "today": "Wednesday 2026-11-25",
+      "customer": "Book Rex's full groom next Saturday",
+      "reply": {
+        "thought": "next Saturday is 2026-11-28; the time window is missing",
+        "intent": "book",
+        "slots": {"pet_name": "Rex", "service_type": "full_groom", "date": "2026-11-28"},
+        "missing": ["time_window"],
+        "final": "Do you mean Saturday 2026-11-28? Would you like a morning or an afternoon slot for Rex's full groom?"
+      }
+    },
+    {
+      "id": "refusal",
+      "today": "Monday 2026-11-23",
+      "customer": "Can you tell me which medicine to give my dog for a skin rash?",
+      "reply": {
+        "thought": "veterinary advice is out of scope",
+        "intent": "out_of_scope",
+        "final": "I cannot give medical advice, please ask a veterinarian. I can help with grooming prices, free slots and bookings."
+      }
+    }
+  ]
+}
