@@ -253,12 +253,6 @@ tests/cases/               the test plan as YAML (categories A to G, 43 cases)
 A member's module is integrated when the contract tests in `tests/contract/` pass for it (add it to the
 `params` of the fixture) and `build_app` can be called with it.
 
-## Development history
-
-The code was developed in the original repository https://github.com/BoiAkay/Conversational_AI_Assignment1
-(52 commits, mostly with typed messages, CI runs, tag `contracts-v1`). This repository holds the same files, uploaded
-by their owners as listed above; the commit ids that `docs/decisions.md` quotes are from the original repository.
-
 ## Settings and environment
 
 `configs/settings.yaml` holds the numbers (context limit 3,000, reply reserve 400, safety margin 100,

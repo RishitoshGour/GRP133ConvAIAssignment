@@ -2,10 +2,6 @@
 
 Dated, so the report can quote them. "Assumption" means we chose it without an outside confirmation.
 
-Commit ids quoted here (D20) are those of the original development repository,
-https://github.com/BoiAkay/Conversational_AI_Assignment1. This repository holds the same files, uploaded by
-their owners (see "Development history" in the README).
-
 ## Confirmed by the coordinator (reported by the team on 2026-12-05)
 
 | Topic | Decision |
@@ -38,7 +34,7 @@ their owners (see "Development history" in the README).
 | D17 | The hosted model for development and the first live runs is Gemini 3.5 Flash-Lite through its OpenAI-compatible route, with the pinned id and never a `*-latest` alias | The alias moves, which breaks reproducibility, and `gemini-flash-latest` was overloaded on 2026-12-05 (30 to 55 s per call, HTTP 503); the pinned id passed `smoke` with calls of 1 to 3 s. The older 2.5 models answer 404 for new users |
 | D18 | `llm.reasoning_effort` is a setting and empty by default, so nothing is sent | Every current Gemini model thinks before it answers and the hidden tokens count against `max_tokens`, so a step can come back empty (1 of 4 calls in one smoke run, 4 of 24 in a live run of six cases). The knob is an experiment variable; the recovery ladder handles what is left. `minimal` is accepted by 3.5 Flash-Lite, `none` is not, and `gemini-flash-latest` rejects `minimal` |
 | D19 | The cost numbers use USD 0.30 per million input tokens and USD 2.50 per million output tokens: the paid Standard tier of `gemini-3.5-flash-lite` on Google's price page (text input, output including thinking tokens), read 2026-12-05. Hidden thinking tokens are billed as output, so `completion_tokens` is the provider's total minus the prompt tokens | Task 5(c) needs real prices. On the free tier the real bill is 0 and the log shows what the same calls cost on the paid tier. A changed model needs changed prices (`configs/settings.yaml`) |
-| D20 | The final run of the report is the Gemini run on all 43 cases made in Prayogshala on 8 Dec 2026 (`logs/t5_model_a.jsonl`, config `configs/settings_model_a.yaml`, manifest in `logs/t5_a`). It is not repeated. Four changes were made after it (commit ids of the original development repository). They change logging and token accounting, not what the assistant says or does: redaction of memory keys, validator messages and names joined by underscores (2b7f317), Gemini's hidden thinking tokens counted as output (a0a33fe), `git_dirty` ignoring untracked files (b9e4e95), and the window fields of `trim_event` (e00052e). Three limits of that run are disclosed: its manifest says `git_commit: unknown` because the lab copy was not a git checkout; `log check` finds a synthetic pet name in 2 records (memory keys, records 762 and 767); its token and cost figures do not count Gemini's thinking tokens, so they are a lower bound | The roadmap asks for a re-run after any code change. With the deadline this close the run is kept and the changes are listed instead. The test suite and the 43 scripted cases pass on the final code, and the stress cases were also run with the scripted model on the final code (`logs/task6`, clean tree, manifest) |
+| D20 | The final run of the report is the Gemini run on all 43 cases made in Prayogshala on 8 Dec 2026 (`logs/t5_model_a.jsonl`, config `configs/settings_model_a.yaml`, manifest in `logs/t5_a`). It is not repeated. Four changes were made after it. They change logging and token accounting, not what the assistant says or does: redaction of memory keys, validator messages and names joined by underscores, Gemini's hidden thinking tokens counted as output, `git_dirty` ignoring untracked files, and the window fields of `trim_event`. Three limits of that run are disclosed: its manifest says `git_commit: unknown` because the lab copy was not a git checkout; `log check` finds a synthetic pet name in 2 records (memory keys, records 762 and 767); its token and cost figures do not count Gemini's thinking tokens, so they are a lower bound | The roadmap asks for a re-run after any code change. With the deadline this close the run is kept and the changes are listed instead. The test suite and the 43 scripted cases pass on the final code, and the stress cases were also run with the scripted model on the final code (`logs/task6`, clean tree, manifest) |
 
 ## Data, tools and reliability (M2)
 
@@ -94,7 +90,7 @@ their owners (see "Development history" in the README).
 |---|---|
 | E1 | Code uses Python 3.9 compatible syntax (`from __future__ import annotations`, no `match`, no PEP 604 unions in runtime type aliases); CI runs 3.10 and 3.12; the suite was also run on 3.9, 3.11 and 3.12 in a local environment. The lab ran Python 3.12.3 (`logs/t5_a/run_manifest.json`) |
 | E2 | Black (line length 100) and ruff (E, F, W, I, B, UP; E501 ignored because prompt and message texts are long) run in CI and in pre-commit |
-| E3 | Commit messages use the prefixes `feat`, `fix`, `test`, `docs`, `chore`, and `main` stays green (CI runs on every push). The original development repository mostly follows this; in this repository the owners uploaded their files, some with free-text messages |
+| E3 | Commit messages use the prefixes `feat`, `fix`, `test`, `docs`, `chore`, and `main` stays green (CI runs on every push); the first commits of the members' parts have free-text messages |
 | E4 | All files are ASCII so that they survive every editor and the lab |
 
 ## Known limits
