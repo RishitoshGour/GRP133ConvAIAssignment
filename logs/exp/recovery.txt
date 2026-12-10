@@ -1,0 +1,19 @@
+case              what is wrong                                                         rung 1      rungs 1-2   rungs 1-3   rungs 1-4   calls
+fenced_json       JSON inside a code fence                                              answer      answer      answer      answer      1
+prose_around      text before and after the JSON                                        answer      answer      answer      answer      1
+trailing_comma    a comma before the closing brace                                      answer      answer      answer      answer      1
+python_dict       single quotes and Python words                                        answer      answer      answer      answer      1
+smart_quotes      curly quotes around keys and values                                   answer      answer      answer      answer      1
+wrong_keys        valid JSON without action or final                                    safe reply  answer      answer      answer      2
+cut_off           JSON that stops in the middle                                         safe reply  answer      answer      answer      2
+prose_only        plain words instead of JSON                                           safe reply  answer      answer      answer      2
+action_and_final  both an action and a final in one step                                safe reply  answer      answer      answer      2
+invented_price    a price that is not in the list or a tool result                      safe reply  answer      answer      answer      2
+stubborn_json     the model keeps failing the format but writes plain words when asked  safe reply  safe reply  answer      answer      3
+unusable          nothing the model says can be used                                    safe reply  safe reply  safe reply  safe reply  3
+model_down        the model fails during the recovery calls                             safe reply  safe reply  safe reply  safe reply  1
+
+answered with the ladder cut at rung 1: 5 of 13
+answered with the ladder cut at rung 2: 10 of 13
+answered with the ladder cut at rung 3: 11 of 13
+answered with the ladder cut at rung 4: 11 of 13

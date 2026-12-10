@@ -1,0 +1,75 @@
+# Settings for ServiceMate. Secrets are never stored here: only the names of environment variables.
+budget:
+  context_total: 3000      # whole prompt plus reply, per LLM call (special challenge V26)
+  reply_reserve: 400       # tokens kept for the reply
+  safety_margin: 100       # estimator error margin
+  memory_tokens: 300       # budget of the retrieved-memory segment
+  packer: priority         # priority | window | summary_only (Task 4(e): the packer and its two alternatives)
+
+memory:
+  short_term: s1           # s1 last k turn pairs | s2 last 2 pairs plus rolling summary | s3 slots and last pair
+  summariser: llm          # llm | extractive: how s2 writes the summary (extractive needs no model call)
+  s2_recent_pairs: 2       # s2: turn pairs kept verbatim
+  summary_every: 2         # s2: refresh the summary every this many turns
+  summary_tokens: 250      # s2: cap of the rolling summary
+  top_k: 5                 # facts retrieved at most per request
+  ranking: recency         # hybrid | recency | embedding (Task 4(c))
+  weight_relevance: 0.5    # score = 0.5 relevance + 0.3 exp(-days / 30) + 0.2 importance
+  weight_recency: 0.3
+  weight_importance: 0.2
+  recency_days: 30
+  min_relevance: 0.0       # facts below this relevance are not injected (0 = rank only)
+
+llm:
+  provider: local          # hosted | local
+  base_url_env: SERVICEMATE_LLM_BASE_URL
+  api_key_env: SERVICEMATE_LLM_API_KEY
+  model_env: SERVICEMATE_LLM_MODEL
+  local_base_url_env: SERVICEMATE_LOCAL_BASE_URL
+  local_model_env: SERVICEMATE_LOCAL_MODEL
+  timeout_s: 120           # a local CPU model needs about 300 and max_retries 0
+  max_retries: 1
+  backoff_s: 3.0
+  json_mode: true          # send response_format=json_object (not every local server accepts it)
+  max_tokens_param: max_tokens   # some newer hosted models need max_completion_tokens
+  send_temperature: true
+  reasoning_effort: ""     # "" sends nothing; reasoning models: hidden thinking counts against max_tokens and can empty a reply
+  seed: null
+  price_in_per_m: 0.0       # USD per 1M input tokens, fill in from the provider page on the day of measurement
+  price_out_per_m: 0.0      # USD per 1M output tokens
+  tokenizer: heuristic     # heuristic | tiktoken[:encoding] | hf:<model id>
+
+agent:
+  kind: react              # react | baseline
+  max_steps: 6
+  temperature: 0.0
+  max_tokens: 300
+  tool_retry_wait_s: 0.5
+  recent_turn_pairs: 3
+
+confirmation:
+  expiry_minutes: 10
+  read_back: true          # verify every confirmed write with a read tool before claiming success
+
+session:
+  start_time: "09:00"      # simulated clock time on the simulated session date
+
+optimisations:             # switched off one by one in the before/after experiment (Task 5(b))
+  fast_path: true          # refusals, hours, prices, own bookings and pets, small talk: code, not the agent
+  tool_pruning: true       # the agent sees only the tools of the request's intent
+
+checks:                    # what is checked in code between the model and the customer (Task 2(c), Task 6)
+  validators: true         # format and business rules of every model step before it is used
+  recovery_rungs: 4        # 1 repair | 2 re-ask | 3 plain-text rescue | 4 safe reply (the ladder stops at this rung)
+  claim_verifier: true     # replace a reply that claims a booking, cancellation or move that no tool made
+  max_reply_chars: 700
+
+prompt:                    # Task 2(a), 2(b): the system prompt is a file, few-shot examples are optional
+  persona_file: ""         # "" = built-in v1 text (same as prompts/system_v1.txt); prompts/system_v2.txt = v2
+  fewshot_file: prompts/fewshot.json
+  fewshot: 0               # number of few-shot examples in the system prompt (0 = zero-shot)
+
+log:
+  dir: logs                # final-run logs are written here (git-ignored except the manifest)
+  free_text: redacted      # redacted: personal details removed from texts | off: no free text in the log
+  salt_env: SERVICEMATE_LOG_SALT   # salt of the customer hash; random per process when unset

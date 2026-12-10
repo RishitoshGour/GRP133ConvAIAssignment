@@ -1,0 +1,123 @@
+{
+  "config_hash": "2708a29e5243",
+  "created": "2026-12-08T18:44:57+00:00",
+  "files": {
+    "prompts/fewshot.json": "3b6dfec147322afd2f613803d51c7cf1dcd8397c04bd9fbacc726ceb364b6b67"
+  },
+  "git_commit": "unknown",
+  "git_dirty": null,
+  "logs": {
+    "../t5_model_a.jsonl": {
+      "batches": [
+        "cases_20261208T181853_bb78"
+      ],
+      "bytes": 937400,
+      "events": {
+        "claim_check": 66,
+        "error": 1,
+        "eval_case": 43,
+        "eval_turn": 143,
+        "forget_audit": 3,
+        "llm_call": 227,
+        "memory_op": 115,
+        "recovery": 42,
+        "route_decision": 143,
+        "run_end": 1,
+        "run_start": 1,
+        "state_change": 99,
+        "tool_call": 177,
+        "trim_event": 227,
+        "turn_end": 143,
+        "validation": 206
+      },
+      "models": {
+        "gemini-3.5-flash-lite": 227
+      },
+      "records": 1637,
+      "sha256": "06c3653fc585f195c5afc3f1ccd5b9ca6635f03a005d898c4021970ab604a0af"
+    }
+  },
+  "packages": {
+    "pytest": "9.2.0",
+    "pyyaml": "6.0.4"
+  },
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "settings": {
+    "agent": {
+      "kind": "react",
+      "max_steps": 6,
+      "max_tokens": 300,
+      "recent_turn_pairs": 3,
+      "temperature": 0.0,
+      "tool_retry_wait_s": 0.5
+    },
+    "budget": {
+      "context_total": 3000,
+      "memory_tokens": 300,
+      "packer": "priority",
+      "reply_reserve": 400,
+      "safety_margin": 100
+    },
+    "checks": {
+      "claim_verifier": true,
+      "max_reply_chars": 700,
+      "recovery_rungs": 4,
+      "validators": true
+    },
+    "confirmation": {
+      "expiry_minutes": 10,
+      "read_back": true
+    },
+    "llm": {
+      "api_key_env": "SERVICEMATE_LLM_API_KEY",
+      "backoff_s": 3.0,
+      "base_url_env": "SERVICEMATE_LLM_BASE_URL",
+      "json_mode": true,
+      "local_base_url_env": "SERVICEMATE_LOCAL_BASE_URL",
+      "local_model_env": "SERVICEMATE_LOCAL_MODEL",
+      "max_retries": 4,
+      "max_tokens_param": "max_tokens",
+      "model_env": "SERVICEMATE_LLM_MODEL",
+      "price_in_per_m": 0.3,
+      "price_out_per_m": 2.5,
+      "provider": "hosted",
+      "reasoning_effort": "low",
+      "seed": null,
+      "send_temperature": true,
+      "timeout_s": 90,
+      "tokenizer": "heuristic"
+    },
+    "log": {
+      "dir": "logs",
+      "free_text": "redacted",
+      "salt_env": "SERVICEMATE_LOG_SALT"
+    },
+    "memory": {
+      "min_relevance": 0.0,
+      "ranking": "hybrid",
+      "recency_days": 30,
+      "s2_recent_pairs": 2,
+      "short_term": "s1",
+      "summariser": "llm",
+      "summary_every": 2,
+      "summary_tokens": 250,
+      "top_k": 5,
+      "weight_importance": 0.2,
+      "weight_recency": 0.3,
+      "weight_relevance": 0.5
+    },
+    "optimisations": {
+      "fast_path": true,
+      "tool_pruning": true
+    },
+    "prompt": {
+      "fewshot": 0,
+      "fewshot_file": "prompts/fewshot.json",
+      "persona_file": ""
+    },
+    "session": {
+      "start_time": "09:00"
+    }
+  }
+}

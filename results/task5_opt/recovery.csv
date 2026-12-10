@@ -1,0 +1,9 @@
+run,rung,name,ran,fixed,failed,skipped
+b_opt_on,1,repair,0,0,0,0
+b_opt_on,2,re-ask,34,26,8,0
+b_opt_on,3,plain-text rescue,8,7,1,0
+b_opt_on,4,safe reply,1,0,0,0
+b_opt_off,1,repair,0,0,0,0
+b_opt_off,2,re-ask,37,35,2,0
+b_opt_off,3,plain-text rescue,2,2,0,0
+b_opt_off,4,safe reply,0,0,0,0

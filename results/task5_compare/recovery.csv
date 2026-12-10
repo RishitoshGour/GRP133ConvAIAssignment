@@ -1,0 +1,9 @@
+run,rung,name,ran,fixed,failed,skipped
+gemini_flash_lite,1,repair,0,0,0,0
+gemini_flash_lite,2,re-ask,18,15,3,0
+gemini_flash_lite,3,plain-text rescue,3,3,0,0
+gemini_flash_lite,4,safe reply,0,0,0,0
+qwen14b_local,1,repair,0,0,0,0
+qwen14b_local,2,re-ask,34,26,8,0
+qwen14b_local,3,plain-text rescue,8,7,1,0
+qwen14b_local,4,safe reply,1,0,0,0

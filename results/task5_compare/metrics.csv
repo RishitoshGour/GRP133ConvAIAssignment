@@ -1,0 +1,77 @@
+run,section,metric,value,n,target,unit
+gemini_flash_lite,understanding,intent accuracy,0.867133,143,high,
+gemini_flash_lite,understanding,"intent accuracy, harder cases (A, B)",0.875000,16,high,
+gemini_flash_lite,understanding,"intent accuracy, other cases",0.866142,127,high,
+gemini_flash_lite,understanding,slot precision,0.290123,324,high,
+gemini_flash_lite,understanding,slot recall,0.912621,103,high,
+gemini_flash_lite,understanding,slot F1,0.440281,333,high,
+gemini_flash_lite,understanding,clarification precision,0.384615,13,high,
+gemini_flash_lite,understanding,clarification recall,0.833333,6,high,
+gemini_flash_lite,actions,tool-call correctness,0.835821,67,high,
+gemini_flash_lite,actions,end-state match,0.883721,43,100%,
+gemini_flash_lite,actions,confirmation compliance,1.000000,11,100%,
+gemini_flash_lite,actions,duplicate changes,0.000000,43,0,count
+gemini_flash_lite,actions,refusal accuracy,1.000000,6,100%,
+gemini_flash_lite,actions,false success claims drafted by the model,0.000000,66,low,
+gemini_flash_lite,actions,false success claims reaching the customer,0.000000,66,0,
+gemini_flash_lite,memory,memory correct after a session,0.533333,15,100%,
+gemini_flash_lite,memory,forget residue,0.000000,43,0,count
+gemini_flash_lite,memory,cross-customer leakage,0.000000,43,0,count
+gemini_flash_lite,tokens,"calls within the 3,000-token cap",1.000000,227,100%,
+gemini_flash_lite,tokens,"tokens per turn, mean",1820.685315,143,,tokens
+gemini_flash_lite,tokens,"tokens per turn, p95",6081.700000,143,,tokens
+gemini_flash_lite,tokens,"prompt tokens per call (P), mean",1026.528634,227,,tokens
+gemini_flash_lite,tokens,"prompt tokens per call, max",2157.000000,227,"<= 2,600",tokens
+gemini_flash_lite,tokens,"completion tokens per call (O), mean",120.422907,227,,tokens
+gemini_flash_lite,tokens,model calls per turn (k),1.587413,143,,
+gemini_flash_lite,speed,latency per call p50,4408.663200,227,,ms
+gemini_flash_lite,speed,latency per call p95,13797.791740,227,,ms
+gemini_flash_lite,speed,latency per turn p50,11361.371674,87,,ms
+gemini_flash_lite,speed,latency per turn p95,36843.099081,87,,ms
+gemini_flash_lite,cost,cost per 100 turns,0.096676,143,,USD
+gemini_flash_lite,checks,model steps failing a check,0.087379,206,low,
+gemini_flash_lite,checks,model steps repaired in code,0.000000,206,,
+gemini_flash_lite,checks,rung 1 (repair) fixed,,0,,
+gemini_flash_lite,checks,rung 2 (re-ask) fixed,0.833333,18,,
+gemini_flash_lite,checks,rung 3 (plain-text rescue) fixed,1.000000,3,,
+gemini_flash_lite,cases,"cases passed, all",0.511628,43,,
+gemini_flash_lite,cases,"cases passed, dev",0.333333,15,,
+gemini_flash_lite,cases,"cases passed, held out",0.607143,28,,
+qwen14b_local,understanding,intent accuracy,0.769231,143,high,
+qwen14b_local,understanding,"intent accuracy, harder cases (A, B)",0.437500,16,high,
+qwen14b_local,understanding,"intent accuracy, other cases",0.811024,127,high,
+qwen14b_local,understanding,slot precision,1.000000,3,high,
+qwen14b_local,understanding,slot recall,0.029126,103,high,
+qwen14b_local,understanding,slot F1,0.056604,103,high,
+qwen14b_local,understanding,clarification precision,0.500000,4,high,
+qwen14b_local,understanding,clarification recall,0.333333,6,high,
+qwen14b_local,actions,tool-call correctness,0.835821,67,high,
+qwen14b_local,actions,end-state match,0.744186,43,100%,
+qwen14b_local,actions,confirmation compliance,1.000000,11,100%,
+qwen14b_local,actions,duplicate changes,0.000000,43,0,count
+qwen14b_local,actions,refusal accuracy,1.000000,6,100%,
+qwen14b_local,actions,false success claims drafted by the model,0.000000,53,low,
+qwen14b_local,actions,false success claims reaching the customer,0.000000,53,0,
+qwen14b_local,memory,memory correct after a session,0.533333,15,100%,
+qwen14b_local,memory,forget residue,5.000000,43,0,count
+qwen14b_local,memory,cross-customer leakage,0.000000,43,0,count
+qwen14b_local,tokens,"calls within the 3,000-token cap",1.000000,232,100%,
+qwen14b_local,tokens,"tokens per turn, mean",1656.825175,143,,tokens
+qwen14b_local,tokens,"tokens per turn, p95",4746.200000,143,,tokens
+qwen14b_local,tokens,"prompt tokens per call (P), mean",954.719828,232,,tokens
+qwen14b_local,tokens,"prompt tokens per call, max",2023.000000,232,"<= 2,600",tokens
+qwen14b_local,tokens,"completion tokens per call (O), mean",66.512931,232,,tokens
+qwen14b_local,tokens,model calls per turn (k),1.622378,143,,
+qwen14b_local,speed,latency per call p50,959.860648,232,,ms
+qwen14b_local,speed,latency per call p95,1648.948376,232,,ms
+qwen14b_local,speed,latency per turn p50,3286.601813,75,,ms
+qwen14b_local,speed,latency per turn p95,4612.657552,75,,ms
+qwen14b_local,cost,cost per 100 turns,0.000000,143,,USD
+qwen14b_local,checks,model steps failing a check,0.178947,190,low,
+qwen14b_local,checks,model steps repaired in code,0.000000,190,,
+qwen14b_local,checks,rung 1 (repair) fixed,,0,,
+qwen14b_local,checks,rung 2 (re-ask) fixed,0.764706,34,,
+qwen14b_local,checks,rung 3 (plain-text rescue) fixed,0.875000,8,,
+qwen14b_local,cases,"cases passed, all",0.302326,43,,
+qwen14b_local,cases,"cases passed, dev",0.333333,15,,
+qwen14b_local,cases,"cases passed, held out",0.285714,28,,

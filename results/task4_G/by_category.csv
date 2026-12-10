@@ -1,0 +1,5 @@
+run,category,cases,passed,end_state_ok,turns,intent_ok
+base,G,6,2,4,58,56
+s2,G,6,1,4,58,55
+recency,G,6,1,4,58,55
+window,G,6,1,4,58,54

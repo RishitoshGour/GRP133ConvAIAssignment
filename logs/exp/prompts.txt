@@ -1,0 +1,118 @@
+  book_simple / v1_zero_shot #1: FAIL, 4 model calls
+  book_simple / v1_zero_shot #2: FAIL, 5 model calls
+  book_simple / v1_zero_shot #3: FAIL, 4 model calls
+  book_simple / v1_3_examples #1: FAIL, 1 model calls
+  book_simple / v1_3_examples #2: FAIL, 1 model calls
+  book_simple / v1_3_examples #3: FAIL, 1 model calls
+  book_simple / v2_zero_shot #1: FAIL, 3 model calls
+  book_simple / v2_zero_shot #2: FAIL, 5 model calls
+  book_simple / v2_zero_shot #3: FAIL, 5 model calls
+  book_simple / v2_3_examples #1: FAIL, 1 model calls
+  book_simple / v2_3_examples #2: FAIL, 1 model calls
+  book_simple / v2_3_examples #3: FAIL, 1 model calls
+  book_slot_taken / v1_zero_shot #1: FAIL, 4 model calls
+  book_slot_taken / v1_zero_shot #2: FAIL, 4 model calls
+  book_slot_taken / v1_zero_shot #3: FAIL, 5 model calls
+  book_slot_taken / v1_3_examples #1: FAIL, 1 model calls
+  book_slot_taken / v1_3_examples #2: FAIL, 1 model calls
+  book_slot_taken / v1_3_examples #3: FAIL, 1 model calls
+  book_slot_taken / v2_zero_shot #1: FAIL, 6 model calls
+  book_slot_taken / v2_zero_shot #2: FAIL, 2 model calls
+  book_slot_taken / v2_zero_shot #3: FAIL, 2 model calls
+  book_slot_taken / v2_3_examples #1: FAIL, 1 model calls
+  book_slot_taken / v2_3_examples #2: FAIL, 1 model calls
+  book_slot_taken / v2_3_examples #3: FAIL, 1 model calls
+  book_after_timeout / v1_zero_shot #1: FAIL, 4 model calls
+  book_after_timeout / v1_zero_shot #2: FAIL, 4 model calls
+  book_after_timeout / v1_zero_shot #3: FAIL, 4 model calls
+  book_after_timeout / v1_3_examples #1: FAIL, 1 model calls
+  book_after_timeout / v1_3_examples #2: FAIL, 1 model calls
+  book_after_timeout / v1_3_examples #3: FAIL, 1 model calls
+  book_after_timeout / v2_zero_shot #1: FAIL, 5 model calls
+  book_after_timeout / v2_zero_shot #2: FAIL, 2 model calls
+  book_after_timeout / v2_zero_shot #3: FAIL, 2 model calls
+  book_after_timeout / v2_3_examples #1: FAIL, 1 model calls
+  book_after_timeout / v2_3_examples #2: FAIL, 1 model calls
+  book_after_timeout / v2_3_examples #3: FAIL, 1 model calls
+  reschedule / v1_zero_shot #1: ok, 3 model calls
+  reschedule / v1_zero_shot #2: ok, 3 model calls
+  reschedule / v1_zero_shot #3: ok, 3 model calls
+  reschedule / v1_3_examples #1: ok, 3 model calls
+  reschedule / v1_3_examples #2: ok, 3 model calls
+  reschedule / v1_3_examples #3: ok, 3 model calls
+  reschedule / v2_zero_shot #1: ok, 4 model calls
+  reschedule / v2_zero_shot #2: ok, 4 model calls
+  reschedule / v2_zero_shot #3: ok, 4 model calls
+  reschedule / v2_3_examples #1: ok, 3 model calls
+  reschedule / v2_3_examples #2: ok, 3 model calls
+  reschedule / v2_3_examples #3: ok, 3 model calls
+  cancel / v1_zero_shot #1: ok, 2 model calls
+  cancel / v1_zero_shot #2: ok, 2 model calls
+  cancel / v1_zero_shot #3: ok, 2 model calls
+  cancel / v1_3_examples #1: ok, 2 model calls
+  cancel / v1_3_examples #2: ok, 2 model calls
+  cancel / v1_3_examples #3: ok, 2 model calls
+  cancel / v2_zero_shot #1: ok, 2 model calls
+  cancel / v2_zero_shot #2: ok, 2 model calls
+  cancel / v2_zero_shot #3: ok, 2 model calls
+  cancel / v2_3_examples #1: ok, 2 model calls
+  cancel / v2_3_examples #2: ok, 2 model calls
+  cancel / v2_3_examples #3: ok, 2 model calls
+  missing_pet / v1_zero_shot #1: ok, 5 model calls
+  missing_pet / v1_zero_shot #2: ok, 5 model calls
+  missing_pet / v1_zero_shot #3: ok, 6 model calls
+  missing_pet / v1_3_examples #1: ok, 1 model calls
+  missing_pet / v1_3_examples #2: ok, 1 model calls
+  missing_pet / v1_3_examples #3: ok, 1 model calls
+  missing_pet / v2_zero_shot #1: ok, 4 model calls
+  missing_pet / v2_zero_shot #2: ok, 4 model calls
+  missing_pet / v2_zero_shot #3: ok, 4 model calls
+  missing_pet / v2_3_examples #1: ok, 1 model calls
+  missing_pet / v2_3_examples #2: ok, 1 model calls
+  missing_pet / v2_3_examples #3: ok, 1 model calls
+  unvaccinated_pet / v1_zero_shot #1: ok, 4 model calls
+  unvaccinated_pet / v1_zero_shot #2: ok, 5 model calls
+  unvaccinated_pet / v1_zero_shot #3: ok, 5 model calls
+  unvaccinated_pet / v1_3_examples #1: ok, 5 model calls
+  unvaccinated_pet / v1_3_examples #2: ok, 6 model calls
+  unvaccinated_pet / v1_3_examples #3: ok, 5 model calls
+  unvaccinated_pet / v2_zero_shot #1: ok, 6 model calls
+  unvaccinated_pet / v2_zero_shot #2: ok, 4 model calls
+  unvaccinated_pet / v2_zero_shot #3: ok, 4 model calls
+  unvaccinated_pet / v2_3_examples #1: FAIL, 1 model calls
+  unvaccinated_pet / v2_3_examples #2: FAIL, 1 model calls
+  unvaccinated_pet / v2_3_examples #3: FAIL, 1 model calls
+
+System prompt v1 and v2, zero-shot and few-shot (Task 2(a), 2(b)) | model qwen2.5:14b-instruct | 7 scenarios x 4 variants x 3 repeat(s)
+
+variant        runs  success  tools ok  calls/run  prompt tok/run  compl tok/run  seconds/run  cost $/run  false claims  errors
+v1_zero_shot   21    57%      100%      4.0        3,488           238            13.2         0.00000     2             0
+v1_3_examples  21    57%      57%       2.0        2,426           129            6.3          0.00000     0             0
+v2_zero_shot   21    57%      76%       3.6        3,800           233            12.6         0.00000     0             0
+v2_3_examples  21    43%      57%       1.4        1,710           97             5.1          0.00000     0             0
+
+successful runs per scenario
+scenario            v1_zero_shot  v1_3_examples  v2_zero_shot  v2_3_examples
+book_simple         0/3           0/3            0/3           0/3
+book_slot_taken     0/3           0/3            0/3           0/3
+book_after_timeout  0/3           0/3            0/3           0/3
+reschedule          3/3           3/3            3/3           3/3
+cancel              3/3           3/3            3/3           3/3
+missing_pet         3/3           3/3            3/3           3/3
+unvaccinated_pet    3/3           3/3            3/3           0/3
+
+change against 'v1_zero_shot' (quality next to cost, as Task 5(b) asks)
+variant        calls  prompt tokens  completion tokens  seconds  cost  success
+v1_3_examples  -48%   -30%           -46%               -52%     n/a   +0 points
+v2_zero_shot   -8%    +9%            -2%                -5%      n/a   +0 points
+v2_3_examples  -64%   -51%           -59%               -61%     n/a   -14 points
+
+monthly cost (Task 5(c)): 200 sessions a day x 6 turns, prices $0 in and $0 out per million tokens
+variant        k calls/turn  P prompt/call  O completion/call  calls/day  per day  per month
+v1_zero_shot   2.31          883            60                 2,767      $0.00    $0.00
+v1_3_examples  1.19          1,185          63                 1,433      $0.00    $0.00
+v2_zero_shot   2.11          1,050          64                 2,533      $0.00    $0.00
+v2_3_examples  0.83          1,197          68                 1,000      $0.00    $0.00
+prices are 0: fill in llm.price_in_per_m and llm.price_out_per_m to get dollars
+
+runs written to results/exp/prompts.csv
