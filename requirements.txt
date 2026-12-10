@@ -1,0 +1,3 @@
+# Runtime dependencies. Loose here; the final run records the exact versions (pip freeze) in results/run_manifest.json.
+pyyaml>=6
+# Optional token counters: `pip install tiktoken` (OpenAI-style models) or `pip install transformers` (local models).

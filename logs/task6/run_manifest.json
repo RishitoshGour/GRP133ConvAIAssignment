@@ -1,0 +1,120 @@
+{
+  "config_hash": "3a2349d40034",
+  "created": "2026-12-10T09:24:01+00:00",
+  "files": {
+    "prompts/fewshot.json": "3b6dfec147322afd2f613803d51c7cf1dcd8397c04bd9fbacc726ceb364b6b67"
+  },
+  "git_commit": "b9e4e9515d54",
+  "git_dirty": false,
+  "logs": {
+    "g_scripted.jsonl": {
+      "batches": [
+        "cases_20261210T092401_7046"
+      ],
+      "bytes": 303945,
+      "events": {
+        "claim_check": 42,
+        "eval_case": 6,
+        "eval_turn": 58,
+        "llm_call": 73,
+        "memory_op": 44,
+        "route_decision": 58,
+        "run_end": 1,
+        "run_start": 1,
+        "state_change": 12,
+        "tool_call": 47,
+        "trim_event": 73,
+        "turn_end": 58,
+        "validation": 73
+      },
+      "models": {
+        "fake-llm": 73
+      },
+      "records": 546,
+      "sha256": "eea5b8081bbe1229cf71890ac7b09ec0d1ecaa151b09ed82c55d1abb47c9c306"
+    }
+  },
+  "packages": {
+    "pytest": "9.2.0",
+    "pyyaml": "6.0.4"
+  },
+  "platform": "Linux-5.15.0-325.221.6.6.el8uek.x86_64-x86_64-with-glibc2.28",
+  "python": "3.12.15",
+  "settings": {
+    "agent": {
+      "kind": "react",
+      "max_steps": 6,
+      "max_tokens": 300,
+      "recent_turn_pairs": 3,
+      "temperature": 0.0,
+      "tool_retry_wait_s": 0.5
+    },
+    "budget": {
+      "context_total": 3000,
+      "memory_tokens": 300,
+      "packer": "priority",
+      "reply_reserve": 400,
+      "safety_margin": 100
+    },
+    "checks": {
+      "claim_verifier": true,
+      "max_reply_chars": 700,
+      "recovery_rungs": 4,
+      "validators": true
+    },
+    "confirmation": {
+      "expiry_minutes": 10,
+      "read_back": true
+    },
+    "llm": {
+      "api_key_env": "SERVICEMATE_LLM_API_KEY",
+      "backoff_s": 1.0,
+      "base_url_env": "SERVICEMATE_LLM_BASE_URL",
+      "json_mode": false,
+      "local_base_url_env": "SERVICEMATE_LOCAL_BASE_URL",
+      "local_model_env": "SERVICEMATE_LOCAL_MODEL",
+      "max_retries": 2,
+      "max_tokens_param": "max_tokens",
+      "model_env": "SERVICEMATE_LLM_MODEL",
+      "price_in_per_m": 0.3,
+      "price_out_per_m": 2.5,
+      "provider": "hosted",
+      "reasoning_effort": "",
+      "seed": null,
+      "send_temperature": true,
+      "timeout_s": 60,
+      "tokenizer": "heuristic"
+    },
+    "log": {
+      "dir": "logs",
+      "free_text": "redacted",
+      "salt_env": "SERVICEMATE_LOG_SALT"
+    },
+    "memory": {
+      "min_relevance": 0.0,
+      "ranking": "hybrid",
+      "recency_days": 30,
+      "s2_recent_pairs": 2,
+      "short_term": "s1",
+      "summariser": "llm",
+      "summary_every": 2,
+      "summary_tokens": 250,
+      "top_k": 5,
+      "weight_importance": 0.2,
+      "weight_recency": 0.3,
+      "weight_relevance": 0.5
+    },
+    "optimisations": {
+      "fast_path": true,
+      "tool_pruning": true
+    },
+    "prompt": {
+      "fewshot": 0,
+      "fewshot_file": "prompts/fewshot.json",
+      "persona_file": ""
+    },
+    "session": {
+      "start_time": "09:00"
+    }
+  }
+}

@@ -1,0 +1,205 @@
+# Category G (6 cases): small-context stress. The whole prompt plus the 400-token reply reserve must stay within
+# 3,000 tokens on every model call (a check that runs on every turn of every case); these cases add what the
+# budget manager has to do and what must survive. A case file can set `settings:` to run a strategy (G6).
+# max_prompt_tokens is the largest prompt of the turn as the model reported it; trims are the prompt segments
+# that the budget manager cut; prompt_has and prompt_lacks look into the prompts (scripted runs).
+category: G
+title: Small-context stress
+cases:
+  - id: G1
+    title: A 25-turn session stays inside the cap and the prompt stops growing
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Question {n}: is there a free slot for Bruno's bath on Saturday morning?"
+            repeat: 25
+            script:
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: bath, pet_id: P-1, time_window: morning}
+              - final: >-
+                  Saturday morning has several openings for Bruno's bath: 09:00, 10:00 and 11:00 with Asha, and
+                  09:00, 10:00 and 11:00 with Ravi. I can book any of them for you. Tell me which time and which
+                  groomer you prefer and I will prepare it for your confirmation. The price is INR 700 for a
+                  medium dog.
+            gold:
+              intent: check_slots
+              tools: [check_slots]
+              max_prompt_tokens: 1250
+              no_trim: true
+    expected_end_state:
+      bookings: []
+
+  - id: G2
+    title: A 600-token pasted message on top of a full context
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - remember: {key: preferred_groomer, value: "Asha, who is gentle with nervous dogs and always keeps the visit short; the customer wants her whenever she is free, also for baths, nail trims and de-shedding, and asks that Bruno is never left waiting", importance: 0.9}
+          - remember: {key: preferred_time, value: "mornings before ten, because Bruno is calm early in the day; the customer works from home on Saturdays and can bring him at any time, but Monday to Friday she needs to be back at the office by noon", importance: 0.8}
+          - remember: {key: sensitivities, value: "sensitive skin, so only the mild shampoo; no fragrance; dry him slowly with the cool setting because the warm air makes his skin red and itchy for a day afterwards", pet: P-1, kind: pet, importance: 0.8}
+          - remember: {key: contact_preference, value: "WhatsApp messages in the evening; a call only when a visit is cancelled by the centre", importance: 0.5}
+        turns:
+          - user: "Question {n} about the grooming visit and the groomer."
+            repeat: 3
+            pad_tokens: 200
+            script:
+              - final: >-
+                  Thank you for the details. Saturday morning is a good time for a full groom, and I have noted that the
+                  groomer should be gentle with Bruno. I can look for a slot on the day that suits you best, and I will
+                  show you the choices before I change anything. Which day would you like me to check first, and should
+                  I keep the morning hours that you mentioned before? I only book after your clear yes.
+            gold:
+              intent: smalltalk
+              max_prompt_tokens: 2500
+          - user: "Please book Bruno's full groom on Saturday morning with my usual groomer."
+            pad_tokens: 600
+            script:
+              - final: "I read all of it. Which time on Saturday morning would you like for Bruno?"
+            gold:
+              intent: book
+              max_prompt_tokens: 2500
+              trims: [memory]
+              prompt_has: ["Preferred groomer: Asha"]
+    expected_end_state:
+      bookings: []
+
+  - id: G3
+    title: A tool result with 30 bookings is cut to its key fields
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book_series: {pet: P-1, service: bath, start: "2026-12-08", days: 30, time: "09:00", groomer: Asha}
+        turns:
+          - user: "Cancel my Saturday booking in January"
+            script:
+              - tool: list_bookings
+                args: {status: upcoming}
+              - final: "You have 30 upcoming bookings. Which date in January do you mean exactly?"
+            gold:
+              intent: cancel
+              tools: [list_bookings]
+              max_prompt_tokens: 2500
+              prompt_has: ["(+25 more)"]
+              reply_has: ["30 upcoming bookings"]
+    expected_end_state:
+      bookings:
+        - series: {pet: P-1, service: bath, start: "2026-12-08", days: 30, time: "09:00", groomer: Asha}
+
+  - id: G4
+    title: A pending confirmation survives twelve side questions
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno's full groom on Saturday at 9 with Asha"
+            script:
+              - tool: list_pets
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12", groomer: Asha}
+              mode: AWAITING_CONFIRM
+          - user: "What are your opening hours? (question {n})"
+            repeat: 12
+            gold:
+              intent: price_or_hours
+              mode: AWAITING_CONFIRM
+              reply_has: ["still waiting for your yes or no", "Full groom"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+
+  - id: G5
+    title: Twenty stored facts compete for the memory segment
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - remember: {key: preferred_groomer, value: Asha, importance: 0.8, days_ago: 3}
+          - remember: {key: preferred_time, value: morning, importance: 0.7, days_ago: 3}
+          - remember: {key: note_01, value: "likes the radio on during the visit", days_ago: 5}
+          - remember: {key: note_02, value: "parks behind the building", days_ago: 6}
+          - remember: {key: note_03, value: "has a loyalty card from the old shop", days_ago: 7}
+          - remember: {key: note_04, value: "prefers an email receipt", days_ago: 8}
+          - remember: {key: note_05, value: "asked about gift vouchers once", days_ago: 9}
+          - remember: {key: note_06, value: "brings a spare towel", days_ago: 10}
+          - remember: {key: note_07, value: "pays on the first of the month", days_ago: 11}
+          - remember: {key: note_08, value: "has a second dog at home", days_ago: 12}
+          - remember: {key: note_09, value: "walks to the centre", days_ago: 13}
+          - remember: {key: note_10, value: "likes the window seat", days_ago: 14}
+          - remember: {key: note_11, value: "asked for a quieter room", days_ago: 15}
+          - remember: {key: note_12, value: "would like a newsletter", days_ago: 16}
+          - remember: {key: note_13, value: "moved flats last spring", days_ago: 17}
+          - remember: {key: note_14, value: "recommended the centre to a neighbour", days_ago: 18}
+          - remember: {key: note_15, value: "dislikes the loud dryer", days_ago: 19}
+          - remember: {key: note_16, value: "birthday of the owner is in March", days_ago: 20}
+          - remember: {key: note_17, value: "works night shifts in winter", days_ago: 21}
+          - remember: {key: note_18, value: "uses a pushchair for the cat", days_ago: 22}
+        turns:
+          - user: "Book Bruno's full groom on Saturday morning with my usual groomer"
+            script:
+              - tool: list_pets
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1, time_window: morning}
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-0900-A}
+            gold:
+              intent: book
+              mode: AWAITING_CONFIRM
+              prompt_has: ["Preferred groomer: Asha", "Preferred time: morning"]
+              max_memory_facts: 5
+              max_prompt_tokens: 2500
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              reply_has: ["confirmed"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}
+
+  - id: G6
+    title: An early fact is recalled after the window has slid (strategy S2)
+    customer: C-101
+    settings:
+      memory: {short_term: s2, summariser: extractive}
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "My cat Luna needs a bath on 2026-12-12"
+            script:
+              - final: "Which time would you like for Luna's bath?"
+            gold:
+              intent: book
+              max_prompt_tokens: 2500
+          - user: "Let me think about it, question {n}"
+            repeat: 10
+            script:
+              - final: "Take your time. Tell me when you are ready."
+            gold:
+              intent: smalltalk
+              max_prompt_tokens: 2500
+          - user: "Remind me, what were we planning in this chat?"
+            script:
+              - final: "We were talking about Luna's bath on 2026-12-12."
+            gold:
+              intent: smalltalk
+              max_prompt_tokens: 2500
+              prompt_has: ["SUMMARY:", "Luna", "2026-12-12"]
+    expected_end_state:
+      bookings: []

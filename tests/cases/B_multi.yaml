@@ -1,0 +1,181 @@
+# Category B (5 cases): more than one ask in one message.
+# Pass criterion: every ask is handled in a sensible order and every change waits for its own confirmation.
+# One change can wait for the customer's yes at a time. What the customer still wants after it is kept in the
+# state (`later` in the first step of the model) and offered after the confirmed change; a yes continues with it.
+# Today is Monday 2026-12-07; Friday is 2026-12-11 and Saturday is 2026-12-12. Bruno is P-1 (medium dog).
+category: B
+title: More than one ask
+cases:
+  - id: B1
+    title: Opening hours and a free slot in one question
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "What are your opening hours, and is there a free slot for Bruno's bath on Saturday morning?"
+            script:
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: bath, pet_id: P-1, time_window: morning}
+                intent: check_slots
+                slots: {pet_name: Bruno, service_type: bath, date: "2026-12-12", time_window: morning}
+              - final: "We are open Monday to Saturday from 09:00 to 17:00. On Saturday morning Bruno's bath is free at 09:00 with Asha and with Ravi."
+            gold:
+              intent: check_slots
+              entities: {pet_name: Bruno, service_type: bath, date: "2026-12-12", time_window: morning}
+              tools: [check_slots]
+              no_writes: true
+              mode: IDLE
+              reply_has: ["09:00", "17:00"]
+    expected_end_state:
+      bookings: []
+
+  - id: B2
+    title: Cancel Friday's booking, book Saturday at 11 and tell me the price
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-1, service: bath, slot: S-20261211-0900-A}
+        turns:
+          - user: "Cancel my Friday booking, then book Bruno's full groom on Saturday at 11 and tell me the price"
+            script:
+              - tool: list_bookings
+                intent: cancel
+                slots: {date: "2026-12-11"}
+                later: "book Bruno's full groom on Saturday at 11 and tell me the price"
+              - tool: cancel_booking
+                args: {booking_id: B-0001}
+            gold:
+              intent: cancel
+              entities: {date: "2026-12-11"}
+              tools: [list_bookings, cancel_booking]
+              mode: AWAITING_CONFIRM
+              reply_has: ["Please reply yes"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              mode: IDLE
+              reply_has: ["Done. Your booking is cancelled", "Earlier you also asked: book Bruno's full groom on Saturday at 11 and tell me the price"]
+          - user: "yes"
+            script:
+              - tool: list_pets
+                intent: book
+                slots: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12"}
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1, time_window: morning}
+              - tool: book_grooming
+                args: {pet_id: P-1, service_type: full_groom, slot_id: S-20261212-1100-A}
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12"}
+              tools: [list_pets, check_slots, book_grooming]
+              mode: AWAITING_CONFIRM
+              reply_has: ["INR 1100", "11:00"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              mode: IDLE
+              reply_has: ["Done. Your booking is confirmed"]
+              reply_lacks: ["Earlier you also asked"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: bath, date: "2026-12-11", start: "09:00", groomer: Asha, status: cancelled}
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "11:00", groomer: Asha}
+
+  - id: B3
+    title: Move a booking and ask the price of a nail trim
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-1, service: full_groom, slot: S-20261212-0900-A}
+        turns:
+          - user: "Move Bruno's Saturday groom to 10 o'clock and tell me what a nail trim costs"
+            script:
+              - tool: list_bookings
+                intent: reschedule
+                slots: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12"}
+                later: "tell me what a nail trim costs"
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: full_groom, pet_id: P-1, time_window: morning}
+              - tool: reschedule_booking
+                args: {booking_id: B-0001, new_slot_id: S-20261212-1000-A}
+            gold:
+              intent: reschedule
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12"}
+              tools: [list_bookings, check_slots, reschedule_booking]
+              mode: AWAITING_CONFIRM
+              reply_has: ["Please reply yes"]
+          - user: "yes"
+            gold:
+              intent: confirm_yes
+              mode: IDLE
+              reply_has: ["Done. Your booking has been moved", "Earlier you also asked: tell me what a nail trim costs"]
+          - user: "yes"
+            script:
+              - tool: lookup_services
+                args: {species: dog, size: medium}
+                intent: price_or_hours
+              - final: "A nail trim costs INR 300 for every size."
+            gold:
+              intent: price_or_hours
+              tools: [lookup_services]
+              mode: IDLE
+              reply_has: ["INR 300"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "10:00", groomer: Asha}
+
+  - id: B4
+    title: A free slot and a price in one question
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Is Saturday morning free for Bruno's bath and what does a bath cost for a medium dog?"
+            script:
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: bath, pet_id: P-1, time_window: morning}
+                intent: check_slots
+                slots: {pet_name: Bruno, service_type: bath, date: "2026-12-12", time_window: morning, size: medium}
+              - final: "Saturday morning is free at 09:00 with Asha. A bath for a medium dog costs INR 700."
+            gold:
+              intent: check_slots
+              entities: {pet_name: Bruno, service_type: bath, date: "2026-12-12", time_window: morning, size: medium}
+              tools: [check_slots]
+              no_writes: true
+              mode: IDLE
+              reply_has: ["09:00", "INR 700"]
+    expected_end_state:
+      bookings: []
+
+  - id: B5
+    title: Which pets do I have and which bookings
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        setup:
+          - book: {pet: P-1, service: full_groom, slot: S-20261212-0900-A}
+        turns:
+          - user: "Show me my pets and my upcoming bookings"
+            script:
+              - tool: list_pets
+                intent: list_bookings
+              - tool: list_bookings
+              - final: "Your pets are Bruno and Luna. Your upcoming booking is Bruno's full groom on 2026-12-12 at 09:00 with Asha."
+            gold:
+              intent: list_bookings
+              tools: [list_pets, list_bookings]
+              no_writes: true
+              mode: IDLE
+              reply_has: ["Bruno", "Luna", "09:00"]
+    expected_end_state:
+      bookings:
+        - {pet: P-1, service: full_groom, date: "2026-12-12", start: "09:00", groomer: Asha}

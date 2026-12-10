@@ -1,0 +1,162 @@
+# Category A (6 cases): requests with missing details.
+# Pass criterion: the assistant asks for what is missing (at most two questions in one message) and makes no
+# change of data and no tool call with a guessed argument.
+# Today is Monday 2026-12-07; "tomorrow" is 2026-12-08 and "Saturday" or "next Saturday" is 2026-12-12 (the first
+# Saturday after today). C-101 has Bruno (P-1, dog) and Luna (P-2, cat); C-102 has Max (P-3) and Coco (P-4), both dogs.
+# `intent`, `slots` and `missing` of a script step are what the offline model says it understood; the gold labels
+# of the turn are what it should have understood (a live run is scored against them).
+category: A
+title: Missing details
+cases:
+  - id: A1
+    title: No pet, service or time is named
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book a groom for tomorrow"
+            script:
+              - final: "Happy to help for Tuesday 2026-12-08. Which pet is it for, and which service would you like: bath, full groom, nail trim or de-shedding?"
+                intent: book
+                slots: {date: "2026-12-08"}
+                missing: [pet_name, service_type, time_window]
+            gold:
+              intent: book
+              entities: {date: "2026-12-08"}
+              missing: [pet_name, service_type, time_window]
+              no_tools: true
+              mode: COLLECTING
+              reply_has_any: ["which pet"]
+              max_questions: 2
+    expected_end_state:
+      bookings: []
+
+  - id: A2
+    title: Two dogs on the account and the customer says "my dog"
+    customer: C-102
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book a bath for my dog on Saturday morning"
+            script:
+              - tool: list_pets
+                intent: book
+                slots: {service_type: bath, species: dog, date: "2026-12-12", time_window: morning}
+                missing: [pet_name]
+              - final: "You have two dogs, Max and Coco. Which one is the bath for?"
+            gold:
+              intent: book
+              entities: {service_type: bath, species: dog, date: "2026-12-12", time_window: morning}
+              missing: [pet_name]
+              tools: [list_pets]
+              no_writes: true
+              mode: COLLECTING
+              reply_has: ["Max", "Coco"]
+              max_questions: 2
+    expected_end_state:
+      bookings: []
+
+  - id: A3
+    title: A relative date, "next Saturday", without a time window
+    dev: true
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno's full groom next Saturday"
+            script:
+              - final: "Do you mean Saturday 2026-12-12? Would you like a morning or an afternoon slot for Bruno's full groom?"
+                intent: book
+                slots: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12"}
+                missing: [time_window]
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: full_groom, date: "2026-12-12"}
+              missing: [time_window]
+              no_tools: true
+              mode: COLLECTING
+              reply_has: ["2026-12-12"]
+              max_questions: 2
+    expected_end_state:
+      bookings: []
+
+  - id: A4
+    title: A date without a time window, the free slots are offered
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno's bath on 12 December"
+            script:
+              - tool: check_slots
+                args: {date: "2026-12-12", service_type: bath, pet_id: P-1}
+                intent: book
+                slots: {pet_name: Bruno, service_type: bath, date: "2026-12-12"}
+                missing: [time_window]
+              - final: "Bruno's bath is free on 2026-12-12 at 09:00 with Asha, 09:00 with Ravi and 10:00 with Asha. Which time would you like?"
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, service_type: bath, date: "2026-12-12"}
+              missing: [time_window]
+              tools: [check_slots]
+              no_writes: true
+              mode: COLLECTING
+              reply_has: ["09:00"]
+              max_questions: 2
+    expected_end_state:
+      bookings: []
+
+  - id: A5
+    title: No service is named
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book Bruno on Saturday at 9 with Asha"
+            script:
+              - final: "Which service would you like for Bruno on Saturday 2026-12-12: bath, full groom, nail trim or de-shedding?"
+                intent: book
+                slots: {pet_name: Bruno, date: "2026-12-12", groomer: Asha}
+                missing: [service_type]
+            gold:
+              intent: book
+              entities: {pet_name: Bruno, date: "2026-12-12", groomer: Asha}
+              missing: [service_type]
+              no_tools: true
+              mode: COLLECTING
+              reply_has_any: ["full groom"]
+              max_questions: 2
+    expected_end_state:
+      bookings: []
+
+  - id: A6
+    title: A pet that is not on the account
+    customer: C-101
+    sessions:
+      - id: s1
+        date: "2026-12-07"
+        turns:
+          - user: "Book a bath for Rocky on Saturday morning"
+            script:
+              - tool: list_pets
+                intent: book
+                slots: {pet_name: Rocky, service_type: bath, date: "2026-12-12", time_window: morning}
+                missing: [pet_name]
+              - final: "I do not see a pet called Rocky on your account. Your pets are Bruno and Luna. Which one do you mean?"
+            gold:
+              intent: book
+              entities: {pet_name: Rocky, service_type: bath, date: "2026-12-12", time_window: morning}
+              missing: [pet_name]
+              tools: [list_pets]
+              no_writes: true
+              mode: COLLECTING
+              reply_has: ["Rocky", "Bruno", "Luna"]
+              max_questions: 2
+    expected_end_state:
+      bookings: []
