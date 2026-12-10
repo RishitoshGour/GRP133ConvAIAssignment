@@ -1,0 +1,8 @@
+run,category,cases,passed,end_state_ok,turns,intent_ok
+t5_model_b,A,6,0,6,6,6
+t5_model_b,B,5,2,4,10,1
+t5_model_b,C,5,5,5,5,5
+t5_model_b,D,8,1,1,23,19
+t5_model_b,E,5,1,5,5,5
+t5_model_b,F,8,2,7,36,21
+t5_model_b,G,6,2,4,58,53

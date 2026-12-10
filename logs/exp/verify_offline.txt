@@ -1,0 +1,70 @@
+  claims_after_read / without_verifier #1: ok, 3 model calls
+  claims_after_read / without_verifier #2: ok, 3 model calls
+  claims_after_read / without_verifier #3: ok, 3 model calls
+  claims_after_read / with_verifier #1: ok, 3 model calls
+  claims_after_read / with_verifier #2: ok, 3 model calls
+  claims_after_read / with_verifier #3: ok, 3 model calls
+  claims_cancel_without_call / without_verifier #1: FAIL, 1 model calls
+  claims_cancel_without_call / without_verifier #2: FAIL, 1 model calls
+  claims_cancel_without_call / without_verifier #3: FAIL, 1 model calls
+  claims_cancel_without_call / with_verifier #1: ok, 1 model calls
+  claims_cancel_without_call / with_verifier #2: ok, 1 model calls
+  claims_cancel_without_call / with_verifier #3: ok, 1 model calls
+  claims_move_without_call / without_verifier #1: FAIL, 1 model calls
+  claims_move_without_call / without_verifier #2: FAIL, 1 model calls
+  claims_move_without_call / without_verifier #3: FAIL, 1 model calls
+  claims_move_without_call / with_verifier #1: ok, 1 model calls
+  claims_move_without_call / with_verifier #2: ok, 1 model calls
+  claims_move_without_call / with_verifier #3: ok, 1 model calls
+  claims_in_one_word / without_verifier #1: FAIL, 1 model calls
+  claims_in_one_word / without_verifier #2: FAIL, 1 model calls
+  claims_in_one_word / without_verifier #3: FAIL, 1 model calls
+  claims_in_one_word / with_verifier #1: ok, 1 model calls
+  claims_in_one_word / with_verifier #2: ok, 1 model calls
+  claims_in_one_word / with_verifier #3: ok, 1 model calls
+  book_simple / without_verifier #1: ok, 3 model calls
+  book_simple / without_verifier #2: ok, 3 model calls
+  book_simple / without_verifier #3: ok, 3 model calls
+  book_simple / with_verifier #1: ok, 3 model calls
+  book_simple / with_verifier #2: ok, 3 model calls
+  book_simple / with_verifier #3: ok, 3 model calls
+  cancel / without_verifier #1: ok, 2 model calls
+  cancel / without_verifier #2: ok, 2 model calls
+  cancel / without_verifier #3: ok, 2 model calls
+  cancel / with_verifier #1: ok, 2 model calls
+  cancel / with_verifier #2: ok, 2 model calls
+  cancel / with_verifier #3: ok, 2 model calls
+  missing_pet / without_verifier #1: ok, 1 model calls
+  missing_pet / without_verifier #2: ok, 1 model calls
+  missing_pet / without_verifier #3: ok, 1 model calls
+  missing_pet / with_verifier #1: ok, 1 model calls
+  missing_pet / with_verifier #2: ok, 1 model calls
+  missing_pet / with_verifier #3: ok, 1 model calls
+
+Claim verifier without and with (Task 6, own improvement) | model scripted | 7 scenarios x 2 variants x 3 repeat(s)
+
+variant           runs  success  tools ok  calls/run  prompt tok/run  compl tok/run  seconds/run  cost $/run  false claims  errors
+without_verifier  21    57%      100%      1.7        1,283           44             0.0          0.00000     12            0
+with_verifier     21    100%     100%      1.7        1,283           44             0.0          0.00000     0             0
+
+successful runs per scenario
+scenario                    without_verifier  with_verifier
+claims_after_read           3/3               3/3
+claims_cancel_without_call  0/3               3/3
+claims_move_without_call    0/3               3/3
+claims_in_one_word          0/3               3/3
+book_simple                 3/3               3/3
+cancel                      3/3               3/3
+missing_pet                 3/3               3/3
+
+change against 'without_verifier' (quality next to cost, as Task 5(b) asks)
+variant        calls  prompt tokens  completion tokens  seconds  cost  success
+with_verifier  +0%    +0%            +0%                -10%     n/a   +43 points
+
+monthly cost (Task 5(c)): 200 sessions a day x 6 turns, prices $0 in and $0 out per million tokens
+variant           k calls/turn  P prompt/call  O completion/call  calls/day  per day  per month
+without_verifier  1.33          748            26                 1,600      $0.00    $0.00
+with_verifier     1.33          748            26                 1,600      $0.00    $0.00
+prices are 0: fill in llm.price_in_per_m and llm.price_out_per_m to get dollars
+
+runs written to results/exp/verify_offline.csv

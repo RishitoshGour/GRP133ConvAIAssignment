@@ -1,0 +1,15 @@
+run,category,cases,passed,end_state_ok,turns,intent_ok
+b_opt_on,A,6,0,6,6,6
+b_opt_on,B,5,2,4,10,1
+b_opt_on,C,5,5,5,5,5
+b_opt_on,D,8,1,1,23,19
+b_opt_on,E,5,1,5,5,5
+b_opt_on,F,8,2,7,36,21
+b_opt_on,G,6,2,4,58,53
+b_opt_off,A,6,0,6,6,6
+b_opt_off,B,5,2,4,10,3
+b_opt_off,C,5,2,5,5,0
+b_opt_off,D,8,1,1,23,18
+b_opt_off,E,5,1,5,5,5
+b_opt_off,F,8,3,7,36,18
+b_opt_off,G,6,2,4,58,18

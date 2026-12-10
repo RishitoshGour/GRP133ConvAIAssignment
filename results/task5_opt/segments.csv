@@ -1,0 +1,17 @@
+run,segment,mean_tokens,cuts
+b_opt_on,system,497.0,0
+b_opt_on,tools,174.7,0
+b_opt_on,state,12.1,0
+b_opt_on,memory,7.9,2
+b_opt_on,summary,0.5,0
+b_opt_on,recent,105.7,0
+b_opt_on,scratchpad,167.7,2
+b_opt_on,user,27.5,0
+b_opt_off,system,497.0,0
+b_opt_off,tools,275.0,0
+b_opt_off,state,13.0,0
+b_opt_off,memory,4.5,2
+b_opt_off,summary,0.4,0
+b_opt_off,recent,109.3,0
+b_opt_off,scratchpad,175.7,2
+b_opt_off,user,21.7,0

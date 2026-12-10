@@ -1,0 +1,17 @@
+run,segment,mean_tokens,cuts
+gemini_flash_lite,system,497.0,0
+gemini_flash_lite,tools,186.1,0
+gemini_flash_lite,state,24.9,0
+gemini_flash_lite,memory,6.7,0
+gemini_flash_lite,summary,7.2,0
+gemini_flash_lite,recent,110.1,0
+gemini_flash_lite,scratchpad,162.3,2
+gemini_flash_lite,user,26.1,0
+qwen14b_local,system,497.0,0
+qwen14b_local,tools,174.7,0
+qwen14b_local,state,12.1,0
+qwen14b_local,memory,7.9,2
+qwen14b_local,summary,0.5,0
+qwen14b_local,recent,105.7,0
+qwen14b_local,scratchpad,167.7,2
+qwen14b_local,user,27.5,0

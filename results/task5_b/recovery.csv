@@ -1,0 +1,5 @@
+run,rung,name,ran,fixed,failed,skipped
+t5_model_b,1,repair,0,0,0,0
+t5_model_b,2,re-ask,34,26,8,0
+t5_model_b,3,plain-text rescue,8,7,1,0
+t5_model_b,4,safe reply,1,0,0,0

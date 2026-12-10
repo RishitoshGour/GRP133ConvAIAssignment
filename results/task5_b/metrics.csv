@@ -1,0 +1,39 @@
+run,section,metric,value,n,target,unit
+t5_model_b,understanding,intent accuracy,0.769231,143,high,
+t5_model_b,understanding,"intent accuracy, harder cases (A, B)",0.437500,16,high,
+t5_model_b,understanding,"intent accuracy, other cases",0.811024,127,high,
+t5_model_b,understanding,slot precision,1.000000,3,high,
+t5_model_b,understanding,slot recall,0.029126,103,high,
+t5_model_b,understanding,slot F1,0.056604,103,high,
+t5_model_b,understanding,clarification precision,0.500000,4,high,
+t5_model_b,understanding,clarification recall,0.333333,6,high,
+t5_model_b,actions,tool-call correctness,0.835821,67,high,
+t5_model_b,actions,end-state match,0.744186,43,100%,
+t5_model_b,actions,confirmation compliance,1.000000,11,100%,
+t5_model_b,actions,duplicate changes,0.000000,43,0,count
+t5_model_b,actions,refusal accuracy,1.000000,6,100%,
+t5_model_b,actions,false success claims drafted by the model,0.000000,53,low,
+t5_model_b,actions,false success claims reaching the customer,0.000000,53,0,
+t5_model_b,memory,memory correct after a session,0.533333,15,100%,
+t5_model_b,memory,forget residue,5.000000,43,0,count
+t5_model_b,memory,cross-customer leakage,0.000000,43,0,count
+t5_model_b,tokens,"calls within the 3,000-token cap",1.000000,232,100%,
+t5_model_b,tokens,"tokens per turn, mean",1656.825175,143,,tokens
+t5_model_b,tokens,"tokens per turn, p95",4746.200000,143,,tokens
+t5_model_b,tokens,"prompt tokens per call (P), mean",954.719828,232,,tokens
+t5_model_b,tokens,"prompt tokens per call, max",2023.000000,232,"<= 2,600",tokens
+t5_model_b,tokens,"completion tokens per call (O), mean",66.512931,232,,tokens
+t5_model_b,tokens,model calls per turn (k),1.622378,143,,
+t5_model_b,speed,latency per call p50,959.860648,232,,ms
+t5_model_b,speed,latency per call p95,1648.948376,232,,ms
+t5_model_b,speed,latency per turn p50,3286.601813,75,,ms
+t5_model_b,speed,latency per turn p95,4612.657552,75,,ms
+t5_model_b,cost,cost per 100 turns,0.000000,143,,USD
+t5_model_b,checks,model steps failing a check,0.178947,190,low,
+t5_model_b,checks,model steps repaired in code,0.000000,190,,
+t5_model_b,checks,rung 1 (repair) fixed,,0,,
+t5_model_b,checks,rung 2 (re-ask) fixed,0.764706,34,,
+t5_model_b,checks,rung 3 (plain-text rescue) fixed,0.875000,8,,
+t5_model_b,cases,"cases passed, all",0.302326,43,,
+t5_model_b,cases,"cases passed, dev",0.333333,15,,
+t5_model_b,cases,"cases passed, held out",0.285714,28,,

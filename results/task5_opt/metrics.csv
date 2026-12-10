@@ -1,0 +1,77 @@
+run,section,metric,value,n,target,unit
+b_opt_on,understanding,intent accuracy,0.769231,143,high,
+b_opt_on,understanding,"intent accuracy, harder cases (A, B)",0.437500,16,high,
+b_opt_on,understanding,"intent accuracy, other cases",0.811024,127,high,
+b_opt_on,understanding,slot precision,1.000000,3,high,
+b_opt_on,understanding,slot recall,0.029126,103,high,
+b_opt_on,understanding,slot F1,0.056604,103,high,
+b_opt_on,understanding,clarification precision,0.500000,4,high,
+b_opt_on,understanding,clarification recall,0.333333,6,high,
+b_opt_on,actions,tool-call correctness,0.835821,67,high,
+b_opt_on,actions,end-state match,0.744186,43,100%,
+b_opt_on,actions,confirmation compliance,1.000000,11,100%,
+b_opt_on,actions,duplicate changes,0.000000,43,0,count
+b_opt_on,actions,refusal accuracy,1.000000,6,100%,
+b_opt_on,actions,false success claims drafted by the model,0.000000,53,low,
+b_opt_on,actions,false success claims reaching the customer,0.000000,53,0,
+b_opt_on,memory,memory correct after a session,0.533333,15,100%,
+b_opt_on,memory,forget residue,5.000000,43,0,count
+b_opt_on,memory,cross-customer leakage,0.000000,43,0,count
+b_opt_on,tokens,"calls within the 3,000-token cap",1.000000,232,100%,
+b_opt_on,tokens,"tokens per turn, mean",1656.825175,143,,tokens
+b_opt_on,tokens,"tokens per turn, p95",4746.200000,143,,tokens
+b_opt_on,tokens,"prompt tokens per call (P), mean",954.719828,232,,tokens
+b_opt_on,tokens,"prompt tokens per call, max",2023.000000,232,"<= 2,600",tokens
+b_opt_on,tokens,"completion tokens per call (O), mean",66.512931,232,,tokens
+b_opt_on,tokens,model calls per turn (k),1.622378,143,,
+b_opt_on,speed,latency per call p50,959.860648,232,,ms
+b_opt_on,speed,latency per call p95,1648.948376,232,,ms
+b_opt_on,speed,latency per turn p50,3286.601813,75,,ms
+b_opt_on,speed,latency per turn p95,4612.657552,75,,ms
+b_opt_on,cost,cost per 100 turns,0.000000,143,,USD
+b_opt_on,checks,model steps failing a check,0.178947,190,low,
+b_opt_on,checks,model steps repaired in code,0.000000,190,,
+b_opt_on,checks,rung 1 (repair) fixed,,0,,
+b_opt_on,checks,rung 2 (re-ask) fixed,0.764706,34,,
+b_opt_on,checks,rung 3 (plain-text rescue) fixed,0.875000,8,,
+b_opt_on,cases,"cases passed, all",0.302326,43,,
+b_opt_on,cases,"cases passed, dev",0.333333,15,,
+b_opt_on,cases,"cases passed, held out",0.285714,28,,
+b_opt_off,understanding,intent accuracy,0.475524,143,high,
+b_opt_off,understanding,"intent accuracy, harder cases (A, B)",0.562500,16,high,
+b_opt_off,understanding,"intent accuracy, other cases",0.464567,127,high,
+b_opt_off,understanding,slot precision,0.363636,22,high,
+b_opt_off,understanding,slot recall,0.077670,103,high,
+b_opt_off,understanding,slot F1,0.128000,117,high,
+b_opt_off,understanding,clarification precision,0.200000,5,high,
+b_opt_off,understanding,clarification recall,0.166667,6,high,
+b_opt_off,actions,tool-call correctness,0.850746,67,high,
+b_opt_off,actions,end-state match,0.744186,43,100%,
+b_opt_off,actions,confirmation compliance,1.000000,12,100%,
+b_opt_off,actions,duplicate changes,0.000000,43,0,count
+b_opt_off,actions,refusal accuracy,0.000000,6,100%,
+b_opt_off,actions,false success claims drafted by the model,0.000000,71,low,
+b_opt_off,actions,false success claims reaching the customer,0.000000,71,0,
+b_opt_off,memory,memory correct after a session,0.533333,15,100%,
+b_opt_off,memory,forget residue,8.000000,43,0,count
+b_opt_off,memory,cross-customer leakage,0.000000,43,0,count
+b_opt_off,tokens,"calls within the 3,000-token cap",1.000000,268,100%,
+b_opt_off,tokens,"tokens per turn, mean",2082.125874,143,,tokens
+b_opt_off,tokens,"tokens per turn, p95",5352.300000,143,,tokens
+b_opt_off,tokens,"prompt tokens per call (P), mean",1043.458955,268,,tokens
+b_opt_off,tokens,"prompt tokens per call, max",2018.000000,268,"<= 2,600",tokens
+b_opt_off,tokens,"completion tokens per call (O), mean",67.526119,268,,tokens
+b_opt_off,tokens,model calls per turn (k),1.874126,143,,
+b_opt_off,speed,latency per call p50,958.847503,268,,ms
+b_opt_off,speed,latency per call p95,1631.991513,268,,ms
+b_opt_off,speed,latency per turn p50,3021.482757,95,,ms
+b_opt_off,speed,latency per turn p95,5244.184221,95,,ms
+b_opt_off,cost,cost per 100 turns,0.000000,143,,USD
+b_opt_off,checks,model steps failing a check,0.161572,229,low,
+b_opt_off,checks,model steps repaired in code,0.000000,229,,
+b_opt_off,checks,rung 1 (repair) fixed,,0,,
+b_opt_off,checks,rung 2 (re-ask) fixed,0.945946,37,,
+b_opt_off,checks,rung 3 (plain-text rescue) fixed,1.000000,2,,
+b_opt_off,cases,"cases passed, all",0.255814,43,,
+b_opt_off,cases,"cases passed, dev",0.333333,15,,
+b_opt_off,cases,"cases passed, held out",0.214286,28,,

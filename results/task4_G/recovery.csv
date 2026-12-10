@@ -1,0 +1,17 @@
+run,rung,name,ran,fixed,failed,skipped
+base,1,repair,0,0,0,0
+base,2,re-ask,5,5,0,0
+base,3,plain-text rescue,0,0,0,0
+base,4,safe reply,0,0,0,0
+s2,1,repair,0,0,0,0
+s2,2,re-ask,6,4,2,0
+s2,3,plain-text rescue,2,2,0,0
+s2,4,safe reply,0,0,0,0
+recency,1,repair,0,0,0,0
+recency,2,re-ask,7,7,0,0
+recency,3,plain-text rescue,0,0,0,0
+recency,4,safe reply,0,0,0,0
+window,1,repair,0,0,0,0
+window,2,re-ask,4,4,0,0
+window,3,plain-text rescue,0,0,0,0
+window,4,safe reply,0,0,0,0

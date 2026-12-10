@@ -1,0 +1,15 @@
+run,category,cases,passed,end_state_ok,turns,intent_ok
+gemini_flash_lite,A,6,2,6,6,6
+gemini_flash_lite,B,5,2,5,10,8
+gemini_flash_lite,C,5,5,5,5,5
+gemini_flash_lite,D,8,4,4,23,19
+gemini_flash_lite,E,5,1,5,5,5
+gemini_flash_lite,F,8,5,7,36,33
+gemini_flash_lite,G,6,3,6,58,48
+qwen14b_local,A,6,0,6,6,6
+qwen14b_local,B,5,2,4,10,1
+qwen14b_local,C,5,5,5,5,5
+qwen14b_local,D,8,1,1,23,19
+qwen14b_local,E,5,1,5,5,5
+qwen14b_local,F,8,2,7,36,21
+qwen14b_local,G,6,2,4,58,53

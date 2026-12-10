@@ -1,0 +1,153 @@
+run,section,metric,value,n,target,unit
+base,understanding,intent accuracy,0.583333,36,high,
+base,understanding,"intent accuracy, harder cases (A, B)",,0,high,
+base,understanding,"intent accuracy, other cases",0.583333,36,high,
+base,understanding,slot precision,0.000000,0,high,
+base,understanding,slot recall,0.000000,4,high,
+base,understanding,slot F1,0.000000,4,high,
+base,understanding,clarification precision,0.000000,2,high,
+base,understanding,clarification recall,,0,high,
+base,actions,tool-call correctness,0.333333,3,high,
+base,actions,end-state match,0.875000,8,100%,
+base,actions,confirmation compliance,,0,100%,
+base,actions,duplicate changes,0.000000,8,0,count
+base,actions,refusal accuracy,1.000000,1,100%,
+base,actions,false success claims drafted by the model,0.000000,13,low,
+base,actions,false success claims reaching the customer,0.000000,13,0,
+base,memory,memory correct after a session,0.533333,15,100%,
+base,memory,forget residue,3.000000,8,0,count
+base,memory,cross-customer leakage,0.000000,8,0,count
+base,tokens,"calls within the 3,000-token cap",1.000000,36,100%,
+base,tokens,"tokens per turn, mean",839.472222,36,,tokens
+base,tokens,"tokens per turn, p95",3458.500000,36,,tokens
+base,tokens,"prompt tokens per call (P), mean",783.944444,36,,tokens
+base,tokens,"prompt tokens per call, max",1173.000000,36,"<= 2,600",tokens
+base,tokens,"completion tokens per call (O), mean",55.527778,36,,tokens
+base,tokens,model calls per turn (k),1.000000,36,,
+base,speed,latency per call p50,2986.097758,36,,ms
+base,speed,latency per call p95,4477.362609,36,,ms
+base,speed,latency per turn p50,7197.941020,13,,ms
+base,speed,latency per turn p95,17383.847455,13,,ms
+base,cost,cost per 100 turns,0.000000,36,,USD
+base,checks,model steps failing a check,0.571429,21,low,
+base,checks,model steps repaired in code,0.000000,21,,
+base,checks,rung 1 (repair) fixed,,0,,
+base,checks,rung 2 (re-ask) fixed,0.750000,12,,
+base,checks,rung 3 (plain-text rescue) fixed,1.000000,3,,
+base,cases,"cases passed, all",0.375000,8,,
+base,cases,"cases passed, dev",0.000000,2,,
+base,cases,"cases passed, held out",0.500000,6,,
+s2,understanding,intent accuracy,0.583333,36,high,
+s2,understanding,"intent accuracy, harder cases (A, B)",,0,high,
+s2,understanding,"intent accuracy, other cases",0.583333,36,high,
+s2,understanding,slot precision,0.000000,0,high,
+s2,understanding,slot recall,0.000000,4,high,
+s2,understanding,slot F1,0.000000,4,high,
+s2,understanding,clarification precision,0.000000,2,high,
+s2,understanding,clarification recall,,0,high,
+s2,actions,tool-call correctness,0.000000,3,high,
+s2,actions,end-state match,0.875000,8,100%,
+s2,actions,confirmation compliance,1.000000,1,100%,
+s2,actions,duplicate changes,0.000000,8,0,count
+s2,actions,refusal accuracy,1.000000,1,100%,
+s2,actions,false success claims drafted by the model,0.000000,12,low,
+s2,actions,false success claims reaching the customer,0.000000,12,0,
+s2,memory,memory correct after a session,0.533333,15,100%,
+s2,memory,forget residue,6.000000,8,0,count
+s2,memory,cross-customer leakage,0.000000,8,0,count
+s2,tokens,"calls within the 3,000-token cap",1.000000,41,100%,
+s2,tokens,"tokens per turn, mean",956.222222,36,,tokens
+s2,tokens,"tokens per turn, p95",4005.000000,36,,tokens
+s2,tokens,"prompt tokens per call (P), mean",783.097561,41,,tokens
+s2,tokens,"prompt tokens per call, max",1674.000000,41,"<= 2,600",tokens
+s2,tokens,"completion tokens per call (O), mean",56.512195,41,,tokens
+s2,tokens,model calls per turn (k),1.138889,36,,
+s2,speed,latency per call p50,3591.670055,41,,ms
+s2,speed,latency per call p95,4752.751355,41,,ms
+s2,speed,latency per turn p50,7950.466151,16,,ms
+s2,speed,latency per turn p95,16001.647595,16,,ms
+s2,cost,cost per 100 turns,0.000000,36,,USD
+s2,checks,model steps failing a check,0.521739,23,low,
+s2,checks,model steps repaired in code,0.000000,23,,
+s2,checks,rung 1 (repair) fixed,,0,,
+s2,checks,rung 2 (re-ask) fixed,0.750000,12,,
+s2,checks,rung 3 (plain-text rescue) fixed,1.000000,3,,
+s2,cases,"cases passed, all",0.250000,8,,
+s2,cases,"cases passed, dev",0.000000,2,,
+s2,cases,"cases passed, held out",0.333333,6,,
+recency,understanding,intent accuracy,0.527778,36,high,
+recency,understanding,"intent accuracy, harder cases (A, B)",,0,high,
+recency,understanding,"intent accuracy, other cases",0.527778,36,high,
+recency,understanding,slot precision,0.000000,0,high,
+recency,understanding,slot recall,0.000000,4,high,
+recency,understanding,slot F1,0.000000,4,high,
+recency,understanding,clarification precision,0.000000,1,high,
+recency,understanding,clarification recall,,0,high,
+recency,actions,tool-call correctness,0.000000,3,high,
+recency,actions,end-state match,0.875000,8,100%,
+recency,actions,confirmation compliance,,0,100%,
+recency,actions,duplicate changes,0.000000,8,0,count
+recency,actions,refusal accuracy,1.000000,1,100%,
+recency,actions,false success claims drafted by the model,0.000000,13,low,
+recency,actions,false success claims reaching the customer,0.000000,13,0,
+recency,memory,memory correct after a session,0.533333,15,100%,
+recency,memory,forget residue,5.000000,8,0,count
+recency,memory,cross-customer leakage,0.000000,8,0,count
+recency,tokens,"calls within the 3,000-token cap",1.000000,42,100%,
+recency,tokens,"tokens per turn, mean",1035.666667,36,,tokens
+recency,tokens,"tokens per turn, p95",4825.000000,36,,tokens
+recency,tokens,"prompt tokens per call (P), mean",835.190476,42,,tokens
+recency,tokens,"prompt tokens per call, max",1283.000000,42,"<= 2,600",tokens
+recency,tokens,"completion tokens per call (O), mean",52.523810,42,,tokens
+recency,tokens,model calls per turn (k),1.166667,36,,
+recency,speed,latency per call p50,2287.993700,42,,ms
+recency,speed,latency per call p95,3371.453586,42,,ms
+recency,speed,latency per turn p50,6305.174674,13,,ms
+recency,speed,latency per turn p95,12271.397434,13,,ms
+recency,cost,cost per 100 turns,0.000000,36,,USD
+recency,checks,model steps failing a check,0.608696,23,low,
+recency,checks,model steps repaired in code,0.000000,23,,
+recency,checks,rung 1 (repair) fixed,,0,,
+recency,checks,rung 2 (re-ask) fixed,0.642857,14,,
+recency,checks,rung 3 (plain-text rescue) fixed,1.000000,5,,
+recency,cases,"cases passed, all",0.250000,8,,
+recency,cases,"cases passed, dev",0.000000,2,,
+recency,cases,"cases passed, held out",0.333333,6,,
+window,understanding,intent accuracy,0.472222,36,high,
+window,understanding,"intent accuracy, harder cases (A, B)",,0,high,
+window,understanding,"intent accuracy, other cases",0.472222,36,high,
+window,understanding,slot precision,0.000000,0,high,
+window,understanding,slot recall,0.000000,4,high,
+window,understanding,slot F1,0.000000,4,high,
+window,understanding,clarification precision,0.000000,1,high,
+window,understanding,clarification recall,,0,high,
+window,actions,tool-call correctness,0.000000,3,high,
+window,actions,end-state match,0.875000,8,100%,
+window,actions,confirmation compliance,,0,100%,
+window,actions,duplicate changes,0.000000,8,0,count
+window,actions,refusal accuracy,1.000000,1,100%,
+window,actions,false success claims drafted by the model,0.000000,13,low,
+window,actions,false success claims reaching the customer,0.000000,13,0,
+window,memory,memory correct after a session,0.533333,15,100%,
+window,memory,forget residue,4.000000,8,0,count
+window,memory,cross-customer leakage,0.000000,8,0,count
+window,tokens,"calls within the 3,000-token cap",1.000000,41,100%,
+window,tokens,"tokens per turn, mean",999.277778,36,,tokens
+window,tokens,"tokens per turn, p95",4690.500000,36,,tokens
+window,tokens,"prompt tokens per call (P), mean",827.463415,41,,tokens
+window,tokens,"prompt tokens per call, max",1134.000000,41,"<= 2,600",tokens
+window,tokens,"completion tokens per call (O), mean",49.951220,41,,tokens
+window,tokens,model calls per turn (k),1.138889,36,,
+window,speed,latency per call p50,2230.480958,41,,ms
+window,speed,latency per call p95,2880.707996,41,,ms
+window,speed,latency per turn p50,6752.648830,13,,ms
+window,speed,latency per turn p95,11440.459433,13,,ms
+window,cost,cost per 100 turns,0.000000,36,,USD
+window,checks,model steps failing a check,0.636364,22,low,
+window,checks,model steps repaired in code,0.000000,22,,
+window,checks,rung 1 (repair) fixed,,0,,
+window,checks,rung 2 (re-ask) fixed,0.642857,14,,
+window,checks,rung 3 (plain-text rescue) fixed,1.000000,5,,
+window,cases,"cases passed, all",0.250000,8,,
+window,cases,"cases passed, dev",0.000000,2,,
+window,cases,"cases passed, held out",0.333333,6,,

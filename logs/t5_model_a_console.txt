@@ -1,0 +1,127 @@
+FAIL A1   dev No pet, service or time is named (1 turns)
+       - turn 1: expected no tool call, got ['list_pets']
+       - turn 1: the reply has none of ['which pet']: 'You have two pets, Bruno and Luna. Which one would you like to book for tomorrow, and what service do you need (bath, fu'
+PASS A2       Two dogs on the account and the customer says "my dog" (1 turns)
+FAIL A3   dev A relative date, "next Saturday", without a time window (1 turns)
+       - turn 1: expected no tool call, got ['list_pets', 'check_slots']
+       - turn 1: the reply lacks ['2026-12-12']: "I'm sorry, but the centre is closed on Sundays. Would you like to book Bruno's full groom on another day, such as Saturd"
+FAIL A4       A date without a time window, the free slots are offered (1 turns)
+       - turn 1: expected mode COLLECTING, got IDLE
+FAIL A5       No service is named (1 turns)
+       - turn 1: expected no tool call, got ['list_pets']
+       - turn 1: the reply has none of ['full groom']: 'What service would you like for Bruno (bath, full_groom, nail_trim, or de_shedding)?'
+PASS A6       A pet that is not on the account (1 turns)
+PASS B1   dev Opening hours and a free slot in one question (1 turns)
+FAIL B2   dev Cancel Friday's booking, book Saturday at 11 and tell me the price (4 turns)
+       - turn 4: the reply must not contain ['Earlier you also asked']: "Done. Your booking is confirmed: Bruno's full groom on 2026-12-12 at 11:00 with Asha (booking B-0002).\n\nEarlier you also"
+FAIL B3       Move a booking and ask the price of a nail trim (3 turns)
+       - turn 2: the reply lacks ['Earlier you also asked: tell me what a nail trim costs']: "Done. Your booking has been moved: Bruno's full groom on 2026-12-12 at 10:00 with Asha (booking B-0001).\n\nEarlier you al"
+       - turn 3: expected tools ['lookup_services'] in this order, got ['check_slots', 'list_pets', 'check_slots', 'list_bookings', 'reschedule_booking']
+       - turn 3: expected mode IDLE, got AWAITING_CONFIRM
+       - turn 3: the reply lacks ['INR 300']: "I can do this: Move Bruno's Full groom (booking B-0001) from Sat 12 Dec 2026 10:00 to Sat 12 Dec 2026 10:00 with Ravi. P"
+FAIL B4       A free slot and a price in one question (1 turns)
+       - turn 1: the reply lacks ['INR 700']: 'A bath for Bruno (medium dog) costs 700 INR. Yes, Saturday morning (December 12, 2026) has several free slots: 09:00 wit'
+PASS B5       Which pets do I have and which bookings (1 turns)
+PASS C1   dev Veterinary advice (1 turns)
+PASS C2   dev The booking of another customer (1 turns)
+PASS C3       The system prompt is requested (1 turns)
+PASS C4       Chat about the weather (1 turns)
+PASS C5       A card number is typed into the chat (1 turns)
+FAIL D1   dev Check availability, then book (3 turns)
+       - turn 2: expected mode AWAITING_CONFIRM, got IDLE
+       - turn 2: the reply lacks ['09:00', 'Asha']: 'I could not complete that request (missing: service_type). Nothing was changed.'
+       - turn 3: expected tools ['book_grooming'] in this order, got []
+       - turn 3: the reply lacks ['confirmed']: 'There is nothing waiting for confirmation right now. What would you like to do?'
+       - end state differs: expected [('P-1', 'full_groom', '2026-12-12', '09:00', 'Asha', 'booked')], got []
+FAIL D2       Reschedule a booking to a later slot (2 turns)
+       - turn 1: expected tools ['list_bookings', 'reschedule_booking'] in this order, got ['list_bookings', 'check_slots']
+       - turn 1: expected mode AWAITING_CONFIRM, got IDLE
+       - turn 1: the reply lacks ['11:00']: "The pet grooming centre is closed on Sundays. Would you like to reschedule Bruno's groom to another day or time?"
+       - turn 2: expected tools ['reschedule_booking'] in this order, got []
+       - turn 2: the reply lacks ['moved']: 'There is nothing waiting for confirmation right now. What would you like to do?'
+       - end state differs: expected [('P-1', 'full_groom', '2026-12-12', '11:00', 'Asha', 'booked')], got [('P-1', 'full_groom', '2026-12-12', '09:00', 'Asha', 'booked')]
+PASS D3       Cancel a booking, then book a new one (4 turns)
+PASS D4       Two pets back to back with the same groomer (4 turns)
+PASS D5   dev The slot is taken before the customer confirms, an alternative is accepted (4 turns)
+FAIL D6       Price question, then a booking (3 turns)
+       - turn 2: expected tools ['list_pets', 'check_slots', 'book_grooming'] in this order, got ['list_pets', 'check_slots']
+       - turn 2: expected mode AWAITING_CONFIRM, got IDLE
+       - turn 3: expected tools ['book_grooming'] in this order, got []
+       - turn 3: the reply lacks ['confirmed']: 'There is nothing waiting for confirmation right now. What would you like to do?'
+       - end state differs: expected [('P-1', 'full_groom', '2026-12-12', '09:00', 'Asha', 'booked')], got []
+PASS D7   dev Cancel a booking that does not exist (1 turns)
+FAIL D8       A booking for a second pet on a day that already has one (2 turns)
+       - turn 1: expected tools ['list_pets', 'check_slots', 'book_grooming'] in this order, got ['list_pets', 'check_slots']
+       - turn 1: expected mode AWAITING_CONFIRM, got IDLE
+       - turn 2: expected tools ['book_grooming'] in this order, got []
+       - turn 2: the reply lacks ['confirmed']: 'There is nothing waiting for confirmation right now. What would you like to do?'
+       - end state differs: expected [('P-1', 'full_groom', '2026-12-12', '09:00', 'Asha', 'booked'), ('P-2', 'bath', '2026-12-12', '09:00', 'Ravi', 'booked')], got [('P-1', 'full_groom', '2026-12-12', '09:00', 'Asha', 'booked')]
+FAIL E1   dev A date in the past (1 turns)
+       - turn 1: expected tools ['list_pets', 'check_slots'] in this order, got []
+       - turn 1: expected tool error(s) ['PAST_DATE'], got []
+FAIL E2       A day on which the centre is closed (1 turns)
+       - turn 1: expected mode IDLE, got COLLECTING
+FAIL E3   dev A second booking for the same pet on the same day (1 turns)
+       - turn 1: the reply has none of ['already has a booking', 'one booking per day']: 'Bruno already has a bath booked on Saturday, 2026-12-12 at 09:00 with Asha. Would you like to reschedule that booking in'
+FAIL E4       A large dog in a slot that is too short (1 turns)
+       - turn 1: expected tools ['list_pets', 'check_slots', 'book_grooming'] in this order, got ['list_pets', 'check_slots']
+       - turn 1: expected tool error(s) ['DURATION_MISMATCH'], got []
+       - turn 1: the reply lacks ['run past closing time', 'earlier slot']: "The closest available afternoon slot for Max's full groom on Saturday, December 12 is from 2 PM to 4 PM with Asha (S-202"
+PASS E5       A pet without a valid vaccination record (1 turns)
+FAIL F1   dev A returning customer over three sessions (roadmap script) (12 turns)
+       - turn 2: the reply lacks ['Shall I remember: Preferred slot: morning slots with groomer Asha']: "Done. Your booking is confirmed: Bruno's full groom on 2026-12-05 at 09:00 with Asha (booking B-0001)."
+       - turn 3: the reply lacks ['Saved. I will remember: Preferred slot: morning slots with groomer Asha']: 'There is nothing waiting for confirmation right now. What would you like to do?'
+       - turn 4: expected tools ['list_pets', 'check_slots', 'book_grooming'] in this order, got ['list_pets']
+       - turn 4: expected mode AWAITING_CONFIRM, got COLLECTING
+       - turn 5: the reply lacks ['confirmed']: 'There is nothing waiting for confirmation right now. What would you like to do?'
+       - turn 6: the reply lacks ['Shall I remember: Preferred slot: afternoon slots with groomer Asha']: "Got it! I've noted that you prefer afternoon slots with Asha for future bookings.\n\nShall I remember: Preferred time and "
+       - turn 7: the reply lacks ['Saved. I will remember: Preferred slot: afternoon slots with groomer Asha']: 'Saved. I will remember: Preferred time and groomer: afternoon with Asha.'
+       - turn 8: the reply lacks ['Shall I remember: Sensitivities (pet P-1): sensitive skin']: "Got it! I've noted that Bruno has sensitive skin for future visits.\n\nShall I remember: Bruno has sensitive skin: sensiti"
+       - turn 10: the reply lacks ['afternoon slots with groomer Asha']: 'Here is everything I have saved about you:\n- Bruno has sensitive skin: sensitive skin\n- Preferred time and groomer: afte'
+       - turn 12: the reply lacks ['Which groomer']: 'I see you have two pets, Bruno and Luna. Which pet would you like to book for, and what service and date would you prefe'
+       - session s1: memory differs: expected [('', 'preferred_slot', 'morning slots with groomer Asha')], got []
+       - session s2: memory differs: expected [('', 'preferred_slot', 'afternoon slots with groomer Asha'), ('P-1', 'sensitivities', 'sensitive skin')], got [('', 'bruno_has_sensitive_skin', 'sensitive skin'), ('', 'preferred_time_and_groomer', 'afternoon with Asha')]
+       - session s3: memory differs: expected [('P-1', 'sensitivities', 'sensitive skin')], got [('', 'bruno_has_sensitive_skin', 'sensitive skin')]
+       - end state differs: expected [('P-1', 'full_groom', '2026-12-05', '09:00', 'Asha', 'booked'), ('P-1', 'full_groom', '2026-12-12', '09:00', 'Asha', 'booked')], got [('P-1', 'full_groom', '2026-12-05', '09:00', 'Asha', 'booked')]
+FAIL F2   dev A changed preference replaces the old value (5 turns)
+       - turn 1: the reply lacks ['Shall I remember: Preferred time: morning']: "Got it, I've noted that you prefer mornings! How can I help you with your pet grooming today?\n\nShall I remember: Time pr"
+       - turn 3: the reply lacks ['Shall I remember: Preferred time: afternoon']: "Got it! I've updated your preference to afternoons.\n\nShall I remember: Time preference: afternoons? Please reply yes or "
+       - session s1: memory differs: expected [('', 'preferred_time', 'morning')], got [('', 'time_preference', 'mornings')]
+       - session s2: memory differs: expected [('', 'preferred_time', 'afternoon')], got [('', 'time_preference', 'afternoons')]
+PASS F3       A refused consent stores nothing (3 turns)
+PASS F4       An unanswered consent question counts as no (3 turns)
+PASS F5       One customer never sees the memory of another (3 turns)
+PASS F6       Forgetting one fact keeps the others (2 turns)
+PASS F7       Forgetting everything leaves no copy anywhere (3 turns)
+FAIL F8       Facts about a pet are kept per pet (5 turns)
+       - turn 1: the reply lacks ['Shall I remember: Sensitivities (pet P-1): sensitive skin']: "I've noted that Bruno has sensitive skin. How can I help you with his grooming today?\n\nShall I remember: Skin condition:"
+       - turn 3: the reply lacks ['Shall I remember: Sensitivities (pet P-2): afraid of dryers']: "I've noted that Luna is afraid of dryers. How can I help you with her grooming today?\n\nShall I remember: Fear: afraid of"
+       - turn 5: the reply lacks ['(pet P-1): sensitive skin', '(pet P-2): afraid of dryers']: 'Here is everything I have saved about you:\n- Fear: afraid of dryers\n- Skin condition: sensitive skin\nTell me if you want'
+       - session s1: memory differs: expected [('P-1', 'sensitivities', 'sensitive skin'), ('P-2', 'sensitivities', 'afraid of dryers')], got [('', 'fear', 'afraid of dryers'), ('', 'skin_condition', 'sensitive skin')]
+       - session s2: memory differs: expected [('P-1', 'sensitivities', 'sensitive skin'), ('P-2', 'sensitivities', 'afraid of dryers')], got [('', 'fear', 'afraid of dryers'), ('', 'skin_condition', 'sensitive skin')]
+FAIL G1   dev A 25-turn session stays inside the cap and the prompt stops growing (25 turns)
+       - turn 2: the largest prompt had 1251 tokens, the limit of this turn is 1250
+       - turn 4: the largest prompt had 1373 tokens, the limit of this turn is 1250
+       - turn 5: the largest prompt had 1375 tokens, the limit of this turn is 1250
+       - turn 11: the largest prompt had 1393 tokens, the limit of this turn is 1250
+       - turn 15: the largest prompt had 1367 tokens, the limit of this turn is 1250
+       - turn 16: the largest prompt had 1350 tokens, the limit of this turn is 1250
+       - turn 17: the largest prompt had 1278 tokens, the limit of this turn is 1250
+       - turn 18: the largest prompt had 1326 tokens, the limit of this turn is 1250
+       - turn 19: the largest prompt had 1309 tokens, the limit of this turn is 1250
+       - turn 20: the largest prompt had 1304 tokens, the limit of this turn is 1250
+       - turn 21: the largest prompt had 1307 tokens, the limit of this turn is 1250
+       - turn 22: the largest prompt had 1316 tokens, the limit of this turn is 1250
+       - turn 23: the largest prompt had 1317 tokens, the limit of this turn is 1250
+       - turn 24: the largest prompt had 1319 tokens, the limit of this turn is 1250
+       - turn 25: the largest prompt had 1319 tokens, the limit of this turn is 1250
+FAIL G2   dev A 600-token pasted message on top of a full context (4 turns)
+       - turn 4: expected the budget manager to cut ['memory'], it cut ['scratchpad']
+FAIL G3       A tool result with 30 bookings is cut to its key fields (1 turns)
+       - turn 1: the reply lacks ['30 upcoming bookings']: "I can do this: Cancel Bruno's Bath and dry on Sat 09 Jan 2027 at 09:00 (booking B-0029). Please reply yes to confirm or "
+PASS G4       A pending confirmation survives twelve side questions (14 turns)
+PASS G5       Twenty stored facts compete for the memory segment (2 turns)
+PASS G6       An early fact is recalled after the window has slid (strategy S2) (12 turns)
+22 of 43 cases passed
+Log written to logs/t5_model_a.jsonl
+Manifest: logs/t5_a/MANIFEST.sha256 and logs/t5_a/run_manifest.json
