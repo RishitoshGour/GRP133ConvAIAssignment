@@ -1,0 +1,54 @@
+name: move-tag
+
+# The tag assignment-1 follows main: after ci passes on a push to main, the tag is moved to that commit.
+# By hand: Actions, move-tag, Run workflow (moves the tag to the head of main at once, without waiting for ci).
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: move-assignment-1-tag
+  cancel-in-progress: false
+
+jobs:
+  move-tag:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Move the tag assignment-1 to the head of main
+        env:
+          CI_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -eu
+          tip=$(git rev-parse HEAD)
+          if [ -n "$CI_SHA" ] && [ "$CI_SHA" != "$tip" ]; then
+            echo "main has moved on to $tip; ci passed on $CI_SHA, and the run for $tip moves the tag"
+            exit 0
+          fi
+          old=$(git rev-parse -q --verify "refs/tags/assignment-1^{commit}" || true)
+          if [ "$old" = "$tip" ]; then
+            echo "assignment-1 is already on $tip"
+            exit 0
+          fi
+          if [ -n "$CI_SHA" ]; then why="ci passed on this commit"; else why="moved by hand from the Actions tab"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f -a assignment-1 -m "Group 133 final submission: AIMLCZG521 Assignment 1, variant V26 (ServiceMate)" -m "$why. The tag follows main (.github/workflows/move-tag.yml)." "$tip"
+          git push --force origin refs/tags/assignment-1
+          echo "assignment-1 moved from ${old:-nothing} to $tip"

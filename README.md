@@ -160,6 +160,10 @@ cases, prompts, configs, docs, a log), a `.env` file or a key-shaped text is in 
 ahead of the tag or tracked files have uncommitted changes (they are not in the ZIP). The same tag and report give
 the same bytes (`sha256` is printed). Source: `src/servicemate/submission.py`.
 
+The tag `assignment-1` follows `main`: after `ci` passes on a push to `main`, `.github/workflows/move-tag.yml` moves the
+tag to that commit (Actions, `move-tag`, Run workflow moves it to the head of `main` at once). A plain `git fetch --tags`
+does not update a tag that has moved, so use `git fetch --tags --force` or a fresh `git clone` before `make package`.
+
 ## How a turn works
 
 ```mermaid
